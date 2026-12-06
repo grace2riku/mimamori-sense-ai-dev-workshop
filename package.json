@@ -1,0 +1,19 @@
+{
+  "name": "mimamori-sense-ai-dev-workshop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MimamoriSenseの開発事例を紹介する講座資料",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare:output": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\"",
+    "build": "npm run build:html && npm run build:pdf",
+    "build:html": "npm run prepare:output && marp slides/workshop.md --output dist/workshop.html",
+    "build:pdf": "npm run prepare:output && marp slides/workshop.md --pdf --allow-local-files --pdf-outlines --output dist/workshop.pdf",
+    "watch": "npm run prepare:output && marp slides/workshop.md --watch --output dist/workshop.html"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1"
+  }
+}

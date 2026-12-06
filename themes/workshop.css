@@ -1,0 +1,31 @@
+/* @theme workshop */
+@import 'default';
+
+section {
+  font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  font-size: 30px;
+  line-height: 1.55;
+  color: #203047;
+  background-color: #ffffff;
+  padding: 56px 64px;
+}
+
+h1, h2, h3 {
+  color: #145b75;
+  line-height: 1.35;
+}
+
+h1 { font-size: 44px; }
+h2 { font-size: 38px; }
+a { color: #176d8d; }
+code { font-family: 'SFMono-Regular', Consolas, monospace; }
+pre { font-size: 22px; }
+footer { font-size: 16px; color: #627286; }
+section::after { font-size: 18px; color: #627286; }
+
+section.lead {
+  background-color: #eef5f8;
+  justify-content: center;
+}
+
+section.lead h1 { font-size: 46px; }

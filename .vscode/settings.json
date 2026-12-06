@@ -1,0 +1,10 @@
+{
+  "markdown.marp.themes": ["./themes/workshop.css"],
+  "markdown.marp.exportType": "pdf",
+  "markdown.marp.pdf.outlines": "both",
+  "markdown.marp.pdf.noteAnnotations": false,
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.tabSize": 2
+  }
+}
