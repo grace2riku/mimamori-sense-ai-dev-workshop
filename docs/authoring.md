@@ -43,7 +43,7 @@ VSCode拡張が未導入の場合は、拡張機能画面で `@recommended` を�
 
 VSCodeの「ターミナル → ビルドタスクの実行」からもPDFを生成できます。拡張機能の「Marp: Export Slide Deck...」でも書き出せますが、配布版は上記のnpmコマンドに統一します。
 
-生成物の `dist/` と依存パッケージの `node_modules/` はGit管理対象外です。原稿・テーマ・設定・ロックファイルを管理し、配布PDFは必要に応じてGitHub Releasesなどに添付します。
+生成物の `dist/` と依存パッケージの `node_modules/` はGit管理対象外です。原稿・テーマ・設定・ロックファイルを管理し、配布PDFはGitHub Releasesに添付します。2026-12-15の講座に向け、12-14の公開を目標とします。
 
 ## 基本的な書き方
 
@@ -91,3 +91,15 @@ VSCodeの「ターミナル → ビルドタスクの実行」からもPDFを生
 - [Marp CLI](https://github.com/marp-team/marp-cli)
 - [Marp for VS Code](https://github.com/marp-team/marp-vscode)
 - [Marpit Markdownの記法](https://marpit.marp.app/markdown)
+
+## 今回の配布版の確認（Issue #14）
+
+- 開催条件は本編75分＋質疑15分、休憩なし。撮影予定のデモ動画3本を本編に含める。
+- 動画はPDF内での再生を前提にせず、当日は別途ローカルファイルを再生する。
+- PDFには起動・転倒検出・時刻設定の静止画と説明を残し、動画なしでも動作の概要が伝わるようにする。
+- 動画の撮影条件・版と静止画の出典を `assets/README.md` に記録する。動画ファイル自体の公開範囲は別途決める。
+- 最終確認後、対象コミットに開催回・版を示すタグを付け、Releaseへ `dist/workshop.pdf` を添付する。
+- Release本文には開催日、対象版、資料の概要、残る未確認事項があればその扱いを記載する。
+- 公開目標は2026-12-14。公開後は添付PDFを取得して表示と版を確認する。
+
+方針決定だけで配布完了とはしない。撮影、リハーサル、全ページ確認、タグ・Release作成は未完了としてIssueで追跡する。
