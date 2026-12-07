@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330">
+<title>AIと人による開発の反復</title>
+<desc>目的とIssueを共有し、AIが実装、人が実機確認する。観測結果を返して修正と再確認を繰り返し、レビューと実機確認を経てマージする。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#145b75" stroke-width="1.5"/></marker></defs>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" fill="#203047">
+<g fill="#eef5f8"><rect x="5" y="60" width="235" height="105" rx="8"/><rect x="310" y="60" width="220" height="105" rx="8"/><rect x="600" y="60" width="220" height="105" rx="8"/></g>
+<g font-size="28" font-weight="bold"><text x="122" y="102">目的・Issue</text><text x="420" y="102">AIの実装</text><text x="710" y="102">人の実機確認</text><text x="970" y="102">マージ</text></g>
+<g font-size="23"><text x="122" y="140">完了条件を共有</text><text x="420" y="140">コード変更</text><text x="710" y="140">操作・観測</text><text x="970" y="140">変更を取り込む</text><text x="920" y="36">レビュー・確認後</text><text x="565" y="287">結果を返す → 修正・再確認</text></g>
+</g>
+<g stroke="#145b75" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M245 112 H295"/><path d="M535 112 H585"/><path d="M825 112 H865"/><path d="M710 175 V225 H420 V175"/></g>
+</svg>
