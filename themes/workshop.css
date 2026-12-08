@@ -29,3 +29,43 @@ section.lead {
 }
 
 section.lead h1 { font-size: 46px; }
+
+/* 実機写真を添えるスライド。写真全体を表示し、他ページには適用しない。 */
+section.hardware-photo > p,
+section.hardware-photo > ul { max-width: 660px; }
+section.hardware-photo > p > img {
+  position: absolute;
+  right: 64px;
+  top: 130px;
+  width: 360px;
+  height: 490px;
+  object-fit: contain;
+}
+
+section.operation-photo > p,
+section.operation-photo > ul { max-width: 500px; }
+section.operation-photo > p > img {
+  position: absolute;
+  right: 64px;
+  top: 195px;
+  width: 580px;
+  height: 435px;
+  object-fit: contain;
+}
+
+section.startup-comparison { font-size: 25px; }
+section.startup-comparison table { width: 100%; margin: 8px 0; }
+section.startup-comparison th,
+section.startup-comparison td {
+  width: 50%;
+  text-align: center;
+  padding: 4px 12px;
+  background: transparent;
+  border: none;
+}
+section.startup-comparison img { height: 270px; max-width: 100%; object-fit: contain; }
+section.startup-comparison td:nth-child(2) img {
+  width: 500px;
+  object-fit: cover;
+  object-position: 50% 43%;
+}

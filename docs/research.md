@@ -166,3 +166,17 @@ ChatGPT ProはGmailで該当する請求・領収メールを確認できなか�
 「コーディングしませんでした」はこの範囲の講師談として掲載する。
 人が担当したGUI設定・コード生成・実機操作・判断とは区別する。
 手書きの有無は講師回答に基づき、コミットやWakaTimeから独立に立証した事実とはしない。
+
+## R09：実機写真と起動画面（Q08・Issue #5）
+
+2026-12-08確認。元プロジェクトの参照コミットは `2ed736657c396a204c8e81cbb5e3ada080f51ac1`。
+
+- 同コミットの[README](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md)と `doc/submission/images/` を確認。実機外観 `hardware.jpeg`、通常画面 `normal.jpeg`、起動画面 `startup.jpeg` をS08・S09・S30へ配置。
+- 元デザインは `doc/mimamori_sense_start_disp.png`。S30で実機写真と並べて表示し、画像そのものと組込み後のUIを区別する。取得した4点はGit blob SHAで元データとの一致を確認した。
+- 写真撮影時のファームウェアはREADME記載の `c9922cf20d52afd16b2b3a1357d0d0a81f321994`（タグ `tron-programming-contest-2026`）。画像を取得した資料の参照コミットとは区別する。撮影者・正確な撮影日時・給電条件は未確認。
+- [設計記録](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/design/startup-screen.md)と[画像変換手順](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/scripts/startup-screen/README.md)で、1024×600への縮小、RGB565化、圧縮格納・表示前の展開と回転リング追加を確認。
+- 「ChatGPTへ依頼し、一発で採用」は講師談。画像生成の会話自体を確認した事実とはしない。画像内の「家族通知」は未実現機能であり、S11・S30に注記する。
+- 写真に写る日時・性能値は表示例。写真から検出精度や警報の発音成功を立証しない。
+- 2026-12-08に講師が「4点ともそのまま掲載可能」と回答。人物の顔が写る写真を含め、本講座の公開PDFへの掲載を了承。詳細な出典・構成・公開可否は[assets/README.md](../assets/README.md)に集約する。
+
+Issue #14の動画撮影・代替静止画作成は別途継続する。Issue #5の素材配置でデモ制作完了とはしない。

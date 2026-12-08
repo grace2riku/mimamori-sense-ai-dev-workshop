@@ -14,3 +14,32 @@ HTML出力は `dist/` に置くため、同じ相対パスで素材を参照で�
 - 本講座用に作成した説明図。根拠は `docs/brief.md` の講師談と `docs/research.md` R03。実際の画面やログではない
 - 実装と実機確認の反復を示す。工程の所要時間やAIの貢献率を表していない
 - SVGの文字・図形を直接編集可能。外部画像は使用していない
+
+## 実機写真・起動画面（Issue #5）
+
+確認日：2026-12-08。元プロジェクトの既存素材を目視確認し、以下の4点を選定した。
+画像生成による実機写真の代替は行っていない。
+
+### 共通の出典・条件
+
+- 取得元：`grace2riku/mimamori-sense`、参照コミット [`2ed736657c396a204c8e81cbb5e3ada080f51ac1`](https://github.com/grace2riku/mimamori-sense/commit/2ed736657c396a204c8e81cbb5e3ada080f51ac1)。資料・画像を取得した版であり、写真撮影時のファームウェアとは区別する。
+- 撮影時のファームウェア：元[README](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md)の記録では、タグ `tron-programming-contest-2026`、コミット `c9922cf20d52afd16b2b3a1357d0d0a81f321994`。今回の作業で実機を再撮影・再測定したものではない。
+- 構成：EK-RA8P1、OV5640カメラ、LCD拡張ボード、スピーカー。元READMEと写真で確認。細かな接続条件は同コミットのセットアップ手順書を参照。
+- 撮影者・正確な撮影日時・給電条件は未確認。LCD内の日時表示を撮影日時の証明にしない。写真内のFPS・CPU使用率等も表示例として扱い、性能の代表値にしない。
+- 加工：元ファイルをそのまま複製し、Git blob SHAで一致を確認。色補正・合成・人物の編集なし。JPEGの向き情報を維持する。S08・S09と元デザインは全体を縮小表示。S30の実機写真のみ、CSSで画面付近を拡大して表示枠外を隠し、元デザインと比較しやすくする（画像ファイル自体は無加工）。見出しに「画面部分」と明記。
+- 公開可否：2026-12-08に講師が「4点ともそのまま掲載可能」と回答し、本講座の公開PDFへの掲載を了承。`hardware.jpeg`と`normal.jpeg`のLCD内に人物の顔が写ることを含めて確認済み。元リポジトリでも公開済み。
+
+| 保存名／使用先 | 撮影対象・内容 | 元ファイル（上記参照コミット） | Git blob SHA |
+| --- | --- | --- | --- |
+| `hardware.jpeg`／S08 | 評価ボード、カメラ、LCD、スピーカーを組み合わせた実機の外観 | `doc/submission/images/hardware.jpeg` | `5413675be4f401bf9edc86be2ea7f79fb7ba23a8` |
+| `normal.jpeg`／S09 | 実機LCDの通常画面。カメラ映像、人物検出枠、日時等の表示例 | `doc/submission/images/normal.jpeg` | `87018cf7e21bfeed3cc11222fc3717eb66bf32fb` |
+| `startup.jpeg`／S30 | 実機LCDの起動画面。元デザインに回転リングを重ねた表示例 | `doc/submission/images/startup.jpeg` | `6929877984e7bc68430877f1b55dd9eb3caf800a` |
+| `startup-design.png`／S30 | 採用した元デザイン。写真ではない。ChatGPTへ依頼して一発採用したという経緯は講師談 | `doc/mimamori_sense_start_disp.png` | `b2c133bd5f297c7c7d3bf9eca696e0afc1dc0597` |
+
+### 元デザインと実機表示の違い
+
+- [起動画面の設計記録](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/design/startup-screen.md)と[変換手順](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/scripts/startup-screen/README.md)に、縦横比を保って1024×600へ縮小し、RGB565へ変換、圧縮格納して表示前に展開する工程が記録されている。
+- 中央の回転リングは元画像にないUI要素として追加。静止写真から回転速度や表示時間の実測値を読み取らない。
+- 実機写真には撮影角度・反射・色味の違いがある。元画像との色再現の定量比較には用いない。
+- 元画像と実機表示に残る「家族通知」はデザイン上の文言。今回の実装では未実現であり、S11・S30で区別する。
+- 今回の写真は既存の応募資料にある表示例。Issue #14で予定している新規デモ動画や、その動画からの代替静止画とは区別する。

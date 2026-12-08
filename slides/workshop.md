@@ -98,33 +98,41 @@ footer: MimamoriSense / 講座資料・作成中
 
 ---
 
+<!-- _class: hardware-photo -->
+
 ## 使用した評価ボード
+
+![EK-RA8P1、カメラ、LCD、スピーカーを組み合わせた実機](../assets/hardware.jpeg)
 
 **Renesas EK-RA8P1**
 
-- Cortex-M85 / Cortex-M33とAI処理用のNPU
+- Cortex-M85 / Cortex-M33
+- AI処理用のNPU（推論を支援する回路）
 - カメラ、LCD、タッチ、音声を扱う構成
 - e2 studioとFSPを使って開発
 
-★ 実機写真を追加
-
-<!-- S08｜出典: https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1 および対象README・setup-guide。NPUは推論の処理を支援する専用回路と短く補足。仕様値の羅列は避ける。Q08。 -->
+<!-- S08｜Q08・Issue #5。写真は元プロジェクトdoc/submission/images/hardware.jpegを無加工で使用（表示サイズのみ調整）。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md および同コミットの写真・setup-guide。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。撮影者・撮影日時は未確認。構成・公開可否はassets/README.md。ボード仕様の出典: https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1 。写真内の数値を性能の代表値とはしない。 -->
 
 ---
 
+<!-- _class: operation-photo -->
+
 ## つくったもの：MimamoriSense
+
+![実機LCDの通常画面。カメラ映像に人物検出枠と日時を表示](../assets/normal.jpeg)
 
 家庭用見守り端末
 
-**カメラ → AIで人物検出 → 転倒状態の判定 → 表示・警報**
+**人物を検出し、転倒状態を判定**
 
-- LCDに映像・検出結果・日時を表示
+- カメラ映像からAIで人物を検出
+- 検出枠の形と連続した結果で判定
+- LCDに結果を表示し、転倒時は警報
 - タッチ操作で日付・時刻を設定
-- 検出枠の形と連続した判定結果で転倒状態を判断
 
 [対象プロジェクト](https://github.com/grace2riku/mimamori-sense)
 
-<!-- S09｜出典: 対象README（blob 7afa33227a1da3048ed21fd836ea5a6b4fc82a48）。完成品の説明を先に行い、内部実装は後半へ。ここで事前撮影した起動・転倒検出・時刻設定の3本を再生する案。撮影はこれから。再生計2分30秒、切替・説明込み約4分が編集上の目安。再生不可時の静止画も準備する。精度・信頼性の保証はしない。 -->
+<!-- S09｜Q08・Issue #5。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md （blob 7afa33227a1da3048ed21fd836ea5a6b4fc82a48）および同コミットのdoc/submission/images/normal.jpeg。写真は無加工で使用（表示サイズのみ調整）。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。写真は通常画面の表示例であり、転倒時の発音成功や精度・信頼性の保証ではない。日時・FPS等は撮影時の表示例で、性能の代表値とはしない。完成品の説明を先に行い、内部実装は後半へ。ここで事前撮影した起動・転倒検出・時刻設定の3本を再生する案。動画撮影はこれから。再生計2分30秒、切替・説明込み約4分が編集上の目安。今回の写真は新規デモ動画からの切り出しではなく、動画の代替静止画の完成とはしない（Issue #14）。 -->
 
 ---
 
@@ -408,13 +416,20 @@ FreeRTOSのサンプルで周辺機能を確認<br>→ μT-Kernel 3.0へ移植
 
 ---
 
+<!-- _class: startup-comparison -->
+
 ## 起動画面のデザイン
 
 **ChatGPTに依頼し、一発で採用した**（講師談）
 
-★ 採用した起動画面の画像を配置
+| 採用した元デザイン | 実機での表示（画面部分） |
+| --- | --- |
+| ![採用した起動画面の元画像](../assets/startup-design.png) | ![回転リングを重ねた実機LCDの起動画面](../assets/startup.jpeg) |
 
-<!-- S30｜Q08。対象READMEのdoc/submission/images/startup.jpegが候補。画像生成の会話・元画像と、実機表示への組込み工程は区別して補足する。 -->
+- LCD用に縮小・色形式を変換し、中央に回転リングを追加
+- 画像内の「家族通知」はデザイン上の文言。今回の実装では未実現
+
+<!-- S30｜Q08・Issue #5。左はdoc/mimamori_sense_start_disp.png、右はdoc/submission/images/startup.jpeg。いずれも参照コミット2ed736657c396a204c8e81cbb5e3ada080f51ac1から取得し、画像ファイルは無加工。左は全体を縮小表示、右はCSSでLCD付近を拡大して表示枠外を隠す。写真はREADME記載の撮影時ファームウェアc9922cf20d52afd16b2b3a1357d0d0a81f321994の表示例。元デザインの一発採用は講師談で、生成時の会話そのものは未確認。組込み工程は https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/design/startup-screen.md とscripts/startup-screen/README.mdを参照。縦横比を保ち1024×600へ縮小、RGB565化した画素列を圧縮格納し、表示前に展開。回転リングは元画像に含まれないUI要素。写真には撮影角度や反射、色味の違いもあるため、色再現の定量比較には使わない。設計上は初回描画完了イベントから5000ms経過後にメイン画面へ戻るが、電源ONから5秒で起動完了という意味ではない。家族通知の未実現はS11と整合。 -->
 
 ---
 
