@@ -279,37 +279,41 @@ Issue確認 → ブランチ作成 → 実装・確認 → PR
 
 ---
 
-## e2 studioとコード生成
+<!-- _class: i2c-guide -->
 
-**ピン設定 → 生成コード → カメラを動かす処理**
+## 手順書をもとに、カメラI2Cを設定する
 
-| 段階 | カメラ用I2Cの例 |
+講師談：この操作手順書をベースに、人がe2 studioを操作した
+
+| 操作手順書：プロパティの設定 | e2 studio：設定したプロパティ |
 | --- | --- |
-| GUI設定 | Pins：SDA1＝P511、SCL1＝P512 |
-| コード生成 | `ra_gen/pin_data.c` にIIC用のピン設定 |
-| ユーザー実装 | `src/` からドライバを使って読み書きする |
+| ![操作手順書のGeneral設定表](../assets/issue-6/doc_issue-11-i2c-master-camera.png) | ![カメラI2Cのプロパティ画面](../assets/issue-6/camera_プロパティ_1.png) |
 
-生成コードの直接編集ではなく、設定と追加処理を分ける
+**Name＝`g_i2c_master_camera`、Channel＝1、Rate＝Standard**
 
-★ 代表画面：PinsのIIC1設定を掲載予定（実画面待ち）
+手順書の項目・値と、GUIの表示を対応づけて確認する
 
-<!-- S20｜Issue #6。撮影対象はe2studio_CPU0/configuration.xmlのPinsタブ、Peripherals > Connectivity:IIC > IIC1。画面未取得のため表は説明でありスクリーンショットではない。元Issue #11の操作手順と2ed7366のpin_data.c L241–249、hal_data.c L419–467、camera_thread_entry.cを照合。I2Cはセンサー制御用で、画像データ転送そのものではない。手順書のタッチと別チャネルという当時の説明は後の実装に一般化しない。公開UM Rev.1.04 Table 36も照合。research.md R11。 -->
+出典：[元Issue #11の操作手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/fsp-setup-guide/issue-11-i2c-master-camera.md) ／ 講師提供キャプチャ（設定部分を拡大）
+
+<!-- S20｜Issue #6。2026-12-11講師確認：この操作手順書をベースにカメラI2C設定を行った。左は手順書1-2 GeneralのName/Channel/Rate付近、右はcamera_プロパティ_1の設定表をCSSで拡大表示。手順書画像のURLはmainであり、画像撮影時コミットは未特定。リンクの2ed7366は内容照合用の版。画像を当時の操作記録やビルド成功の証明とはしない。AIの案内と人のGUI操作という分担は講師談。元画像をassetsに保持。research.md R11。 -->
 
 ---
 
-## GUIは人が操作し、AIに案内してもらう
+<!-- _class: i2c-settings -->
 
-| AIに依頼したこと | 人が行ったこと |
+## プロパティとピンを確認して、コード生成へ
+
+| プロパティ：アドレス・コールバック | Pins：IIC1の端子割当 |
 | --- | --- |
-| 設定箇所・設定値の案内 | e2 studioの画面操作 |
-| 設定の理由の説明 | コード生成と結果の確認 |
-| 設定後に必要な実装 | 実機への書き込み・確認 |
+| ![カメラI2Cのアドレスとコールバック](../assets/issue-6/camera_プロパティ_2.png) | ![IIC1のピン設定画面](../assets/issue-6/pin_iic1.png) |
 
-例：AIがピンの候補を示し、人がボード資料と照合して設定
+**0x3C／7-Bit、SCL1＝P512、SDA1＝P511** が手順書と対応
 
-今回の運用判断として、GUI操作は直接任せなかった
+1. 人が設定を確認し、**Generate Project Content** を実行
+2. `ra_gen/` にピン・ドライバの構成が生成される
+3. AIに依頼した `src/` の処理からドライバを使い、実機で確認
 
-<!-- S21｜「AIにはGUI操作が不可能」と一般化しない。分担は講師談。具体的な案内資料として元Issue #11のe2 studio操作手順書（2ed7366）を使用。逐語的なAI会話や当時の操作を撮影した記録ではない。生成されたpin_data.cとアプリ処理の対応はresearch.md R11。 -->
+<!-- S21｜Issue #6。左はcamera_プロパティ_2の設定表、右はpin_iic1の設定部分をCSSで拡大。表示値は手順書1-2と手順2に対応：Slave Address 0x3C、Address Mode 7-Bit、Callback i2c_camera_callback、Priority 4、SCL1=P512、SDA1=P511。元画像には警告・エラーアイコンがあるため、設定が完全に妥当／ビルド成功／実機動作確認済みと画像だけで断定しない。原因は未調査。下段は作業の流れであり、今回コード生成・実機試験を行ったという報告ではない。生成側は2ed7366のpin_data.c L241–249、hal_data.c L419–467、ユーザー側はcamera_thread_entry.cで照合。I2Cはセンサー制御用。初期手順書のタッチと別チャネルという記述を最終構成に一般化しない。GUIを直接AIに任せなかったのは講師の運用判断。 -->
 
 ---
 

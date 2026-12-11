@@ -69,3 +69,20 @@ section.startup-comparison td:nth-child(2) img {
   object-fit: cover;
   object-position: 50% 43%;
 }
+
+/* 講師提供の原画像を保持し、設定表の部分だけを拡大して見せる。 */
+section.i2c-guide, section.i2c-settings { font-size: 25px; }
+section.i2c-guide table, section.i2c-settings table { display: table; width: 100%; table-layout: fixed; }
+section.i2c-guide th, section.i2c-settings th { font-size: 22px; }
+section.i2c-guide td, section.i2c-settings td {
+  position: relative; height: 235px; padding: 0; overflow: hidden;
+  background: #f5f7f9;
+}
+section.i2c-guide td img, section.i2c-settings td img {
+  position: absolute; max-width: none; max-height: none;
+}
+section.i2c-guide td:first-child img { width: 1670px; left: -500px; top: -390px; }
+section.i2c-guide td:nth-child(2) img { width: 1277px; left: -270px; top: -450px; }
+section.i2c-settings td:first-child img { width: 1216px; left: -260px; top: -390px; }
+section.i2c-settings td:nth-child(2) img { width: 912px; left: -145px; top: -180px; }
+section.i2c-guide > p:last-of-type { font-size: 19px; }

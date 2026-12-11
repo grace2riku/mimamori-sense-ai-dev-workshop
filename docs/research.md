@@ -229,7 +229,7 @@ mimamori>touch read
 
 ## R11：採用サンプル・e2 studio・参照資料（Issue #6）
 
-確認日：2026-12-10。S19〜S21・S34に反映。Issue #7のタッチ事例は変更しない。
+確認日：2026-12-10。2026-12-11に講師提供画像と設定経緯を追補。S19〜S21・S34に反映。Issue #7のタッチ事例は変更しない。
 元プロジェクトの固定参照版は [`2ed736657c396a204c8e81cbb5e3ada080f51ac1`](https://github.com/grace2riku/mimamori-sense/commit/2ed736657c396a204c8e81cbb5e3ada080f51ac1)。これは調査対象ファイルの版であり、初回採用時・画面撮影時・実機測定時の版ではない。
 
 ### サンプル名・版と、確認できた利用範囲
@@ -248,9 +248,9 @@ mimamori>touch read
 
 「Renesasのサンプルから始めた」「OSを含む構成を出発点にした」は従来の講師談。LVGL移植サンプルの公開元はLVGLのリポジトリなので、S19では名称を分けた。FreeRTOSフックは当時の取り込み例であり、最終提出版CPU0のOSをFreeRTOSとは説明しない。参照ディレクトリの存在だけから、RUHMIを含む全コードの採用を推定しない。
 
-### 設定画面はカメラ用I2CのPinsを代表1枚にする
+### 操作手順書とカメラ用I2Cの設定画面を対応づける
 
-S20で示す対象：`e2studio_CPU0/configuration.xml` → **Pins** → **Peripherals > Connectivity:IIC > IIC1**。手順書に記載されたSDA1=P511、SCL1=P512と、ボード端子をつなぐ説明を選んだ。クロックツリー全体の詳細は本編に追加しない。
+S21で示すピン設定の対象：`e2studio_CPU0/configuration.xml` → **Pins** → **Peripherals > Connectivity:IIC > IIC1**。手順書に記載されたSDA1=P511、SCL1=P512と、ボード端子をつなぐ説明を選んだ。クロックツリー全体の詳細は本編に追加しない。
 
 | 段階 | 確認箇所（固定参照版2ed7366） | 講座で説明すること |
 | --- | --- | --- |
@@ -261,9 +261,20 @@ S20で示す対象：`e2studio_CPU0/configuration.xml` → **Pins** → **Periph
 
 注意：初期手順書にはタッチとカメラが別チャネルという記述があるが、参照版の `camera_thread_entry.c` は両者のIIC1共有と切り替えを説明する。初期の設計案を最終構成として再掲しない。今回確認したのは文書・ソースであり、コード再生成や実機試験はしていない。
 
-**実画面は未取得**。元Issue #11・#138のコメントには画像なし。ローカル参照プロジェクトと関連資料にも今回使える実画面を確認できていない。S20の表は説明表であり、IDEのスクリーンショットではない。採用時のサンプルと画面の保存場所を講師へ照会中。
+2026-12-11講師確認：カメラI2C設定は `issue-11-i2c-master-camera.md` の操作手順書をベースに行った。講師提供の4枚をS20・S21に掲載する。従来の「代表1枚」案から、手順書→プロパティ→ピンを対応づける2ページ構成へ変更した。撮影日・e2 studio/FSPの版・撮影対象コミットは未確認で、過去に実際に操作した瞬間のキャプチャとは断定しない。
 
-撮影時はe2 studio版、FSP版、開いたプロジェクトのコミット、撮影日、公開可能範囲を記録する。今回新しく開いて撮影した場合は「講座用に再表示」とし、開発当時の操作記録としない。Pinsの値が読み取れ、プロジェクト名とタブが分かる1枚に絞る。コード生成の説明は右側の短い表に残す。
+| 画像 | 目視照合した内容 | 使用先 |
+| --- | --- | --- |
+| `doc_issue-11-i2c-master-camera.png` | 操作手順書1-2のGeneral表。Name、Channel、Rate等を指示 | S20左 |
+| `camera_プロパティ_1.png` | Name=g_i2c_master_camera、Channel=1、Rate=Standard、Custom Rate=0、Rise/Fall Time=120、Duty Cycle=50 | S20右 |
+| `camera_プロパティ_2.png` | Slave Address=0x3C、Address Mode=7-Bit、Timeout Mode=Short Mode、Timeout during SCL Low=Enabled、Callback=i2c_camera_callback、Priority 4、SCL1=P512、SDA1=P511 | S21左 |
+| `pin_iic1.png` | PinsのIIC1でSCL1=P512、SDA1=P511 | S21右 |
+
+保存先は `assets/issue-6/`。表中の日本語ファイル名は読みやすい表記で、実ファイルは結合文字を含む名前を保持。画面の表示値と手順書の指示が対応することを確認した。手順書画像のURLはmainのため、固定参照版2ed7366を画像撮影時のコミットとはしない。
+
+元画像にはClocks/Pinsやプロジェクトに警告・エラーアイコンが見える。原因は未調査。値の対応を示す画像であり、全設定の妥当性・コード生成／ビルド成功・実機動作を証明するものではない。画面の必要箇所をCSSで拡大表示し、原画像は無加工で保持する。新たな実機試験・コード生成は実施していない。
+
+GUIへの入口（e2 studioトップ→CPU0のconfiguration.xml→FSP Configuration）は講師指定により別の[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で管理する。今回提供の `assets/e2_studio_top.png` と `assets/cpu0_config_top.png` は素材として保存し、導入スライドへの配置は同Issueで行う。
 
 ### マニュアルと回路図：今回照合した版
 
@@ -280,5 +291,5 @@ RA8P1 MCU自体のHardware ManualはボードUMと別文書。検索ではR01UH1
 
 - 講師談（brief.md）：Renesas側へログインして回路図を取得し、ローカルに保存してAIに読ませた。
 - 公開根拠：UM §10のDesign Package案内と、今回照合したTable 36。これは過去のダウンロード・AIへの共有操作を立証するログではない。
-- 未確認：初回採用時の厳密な版／取り込みコミット、当時AIへ渡したマニュアル・回路図の版、実画面。推測では補わない。
-- Issue #6は代表画面の追加・講師確認が残るため、調査反映だけで完了扱いにしない。
+- 未確認：初回採用時の厳密な版／取り込みコミット、当時AIへ渡したマニュアル・回路図の版、画像撮影時のIDE/FSP版・コミット。推測では補わない。
+- Issue #6の設定画面と操作経緯は反映済み。初回採用時の版などの限界を残した掲載方針とPRのレビューは継続する。
