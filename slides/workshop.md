@@ -287,7 +287,7 @@ Issue確認 → ブランチ作成 → 実装・確認 → PR
 
 | 操作手順書：プロパティの設定 | e2 studio：設定したプロパティ |
 | --- | --- |
-| ![操作手順書のGeneral設定表](../assets/issue-6/doc_issue-11-i2c-master-camera.png) | ![カメラI2Cのプロパティ画面](../assets/issue-6/camera_プロパティ_1.png) |
+| ![操作手順書のGeneral設定表](../assets/issue-6/doc_issue-11-i2c-master-camera.png) | ![カメラI2Cのプロパティ画面](../assets/issue-6/camera_プロパティ_1.png) |
 
 **Name＝`g_i2c_master_camera`、Channel＝1、Rate＝Standard**
 
@@ -305,7 +305,7 @@ Issue確認 → ブランチ作成 → 実装・確認 → PR
 
 | プロパティ：アドレス・コールバック | Pins：IIC1の端子割当 |
 | --- | --- |
-| ![カメラI2Cのアドレスとコールバック](../assets/issue-6/camera_プロパティ_2.png) | ![IIC1のピン設定画面](../assets/issue-6/pin_iic1.png) |
+| ![カメラI2Cのアドレスとコールバック](../assets/issue-6/camera_プロパティ_2.png) | ![IIC1のピン設定画面](../assets/issue-6/pin_iic1.png) |
 
 **0x3C／7-Bit、SCL1＝P512、SDA1＝P511** が手順書と対応
 
