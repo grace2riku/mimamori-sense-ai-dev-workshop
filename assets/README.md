@@ -68,10 +68,11 @@ HTML出力は `dist/` に置くため、同じ相対パスで素材を参照で�
 
 日本語ファイル名の参照はGitに登録されたNFC表記に統一（macOS上の表示・保存時の正規化とは区別）。対応する設定値と固定参照ソースは `docs/research.md` R11。
 
-## FSP設定GUIへの入口（Issue #17、配置待ち）
+## FSP設定GUIへの入口（Issue #17）
 
-- 2026-12-11に講師が別Issueでの説明追加用に提供。今回は素材の保存まで。
+- 2026-12-11に講師が別Issueでの説明追加用に提供。S19a（PDFの20ページ目）へ配置。
 - `e2_studio_top.png`：トップ画面とCPU0のconfiguration.xmlの位置。
 - `cpu0_config_top.png`：FSP Configurationが開いた画面（Clocksタブ）。開くたびに必ずClocksが選択されるとは説明しない。
-- 原画像は無加工。撮影日・IDE/FSP版・撮影対象コミットは未確認。警告・エラーアイコンを含み、ビルド成功の根拠にはしない。
-- 配置と説明は[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で追跡。
+- 原画像は無加工で保存。CSSで左はCPU0のプロジェクト名からconfiguration.xmlまで、右はFSP Configurationの設定領域とタブを拡大表示。数値の書き換え・画像合成なし。
+- 撮影日・IDE/FSP版・撮影対象コミットは未確認。提供日を撮影日とはしない。警告・エラーアイコンを含み、設定の妥当性・コード生成・ビルド・実機動作の成功の根拠にはしない。
+- 配置と説明の対応は[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で追跡。

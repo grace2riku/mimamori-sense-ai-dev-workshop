@@ -274,7 +274,7 @@ S21で示すピン設定の対象：`e2studio_CPU0/configuration.xml` → **Pins
 
 元画像にはClocks/Pinsやプロジェクトに警告・エラーアイコンが見える。原因は未調査。値の対応を示す画像であり、全設定の妥当性・コード生成／ビルド成功・実機動作を証明するものではない。画面の必要箇所をCSSで拡大表示し、原画像は無加工で保持する。新たな実機試験・コード生成は実施していない。
 
-GUIへの入口（e2 studioトップ→CPU0のconfiguration.xml→FSP Configuration）は講師指定により別の[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で管理する。今回提供の `assets/e2_studio_top.png` と `assets/cpu0_config_top.png` は素材として保存し、導入スライドへの配置は同Issueで行う。
+GUIへの入口（e2 studioトップ→CPU0のconfiguration.xml→FSP Configuration）は講師指定により別の[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で管理する。今回提供の `assets/e2_studio_top.png` と `assets/cpu0_config_top.png` をS19aへ配置済み。導入の確認結果はR12を参照。
 
 ### マニュアルと回路図：今回照合した版
 
@@ -293,3 +293,17 @@ RA8P1 MCU自体のHardware ManualはボードUMと別文書。検索ではR01UH1
 - 公開根拠：UM §10のDesign Package案内と、今回照合したTable 36。これは過去のダウンロード・AIへの共有操作を立証するログではない。
 - 未確認：初回採用時の厳密な版／取り込みコミット、当時AIへ渡したマニュアル・回路図の版、画像撮影時のIDE/FSP版・コミット。推測では補わない。
 - Issue #6の完了条件照合：使用・取り込みを確認できたサンプルの版・コミット・範囲、設定画面と生成コードの関係、マニュアルの版・参照ページ・実測枚数、講師経験と公開根拠の区別、原稿と関連文書への反映を確認。初回採用日・最初の取り込みコミット等は確認済みの更新時点の採用根拠とは区別し、未確認のまま明記する。GUIへの入口はIssue #17の範囲とする。
+
+
+## R12. FSP設定GUIへの入口（Issue #17）
+
+確認日：2026-12-11。講師提供の `assets/e2_studio_top.png` と `assets/cpu0_config_top.png` を目視確認し、S19aへ配置。
+
+- 左画像ではCPU0とCPU1それぞれに `configuration.xml` がある。CPU0のプロジェクト名とファイル位置が見える範囲を拡大し、対象を明確にした。
+- 右画像では `[mimamori_sense_CPU0] FSP Configuration` とClocksの内容、および下部のStacks・Pins・Clocksタブを確認。Clocksは表示例であり、開くたびに初期選択されるという仕様は示さない。
+- 講師提供の操作説明に基づき「CPU0のconfiguration.xmlを開く → FSP Configuration → 設定タブ」の順を説明する。今回IDEを操作・再現検証したものではない。
+- Stacks（ドライバ）・Pins（端子割当）・Clocks（クロック）の役割を短く補足。次のS20・S21のカメラI2CプロパティとIIC1端子割当に接続する。設定・生成コードの固定参照根拠はR11。
+- 出典は2026-12-11に講師が資料追加用に提供した画像。撮影日・IDE/FSP版・撮影対象コミットは未確認。参照コミット2ed7366や提供日から撮影条件を推定しない。
+- 警告／エラーアイコンは表示されたまま扱い、設定・コード生成・ビルド・実機動作の成功の証拠とはしない。
+- S19aを追加して全41枚。既存の管理IDは維持し、構成表にPDFページとの対応を記載。追加説明を含む時間調整はIssue #14のリハーサルで行う。
+- 検証：HTML生成成功。PDF生成はサンドボックス内のブラウザ起動失敗後、許可済みの `npm run build:pdf` をサンドボックス外で実行して成功。PDF全41ページと原稿の41枚を照合し、20〜22ページをPNG化して導入・カメラ設定2枚の文字、画像、余白、ページ送りを目視確認。`git diff --check` も問題なし。全編の配布前確認・リハーサルはIssue #14で継続する。

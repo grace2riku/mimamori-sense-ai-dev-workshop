@@ -279,6 +279,26 @@ Issue確認 → ブランチ作成 → 実装・確認 → PR
 
 ---
 
+<!-- _class: fsp-entry -->
+
+## e2 studioからFSP設定を開く
+
+**CPU0の `configuration.xml` を開く → FSP Configuration**
+
+| ① CPU0のプロジェクト内を開く | ② 設定タブで周辺機能を設定する |
+| --- | --- |
+| ![CPU0のconfiguration.xmlの位置](../assets/e2_studio_top.png) | ![FSP ConfigurationのClocks画面と設定タブ](../assets/cpu0_config_top.png) |
+
+**Stacks：ドライバ ／ Pins：端子割当 ／ Clocks：クロック**
+
+次は、カメラI2Cのドライバ設定と端子割当を見ていく
+
+出典：講師提供画面（部分拡大）。右はClocksを表示した例。
+
+<!-- S19a｜Issue #17、research.md R12。S19とS20の間に追加。CPU0とCPU1を取り違えないようCPU0のconfiguration.xmlを示す。右のClocksは撮影時の表示であり、開いた直後に必ず選択されるとは説明しない。Stacksはドライバ、Pinsは端子割当、Clocksはクロックの設定という入口だけを紹介し、クロックツリーの詳細は扱わない。次のS20・S21がカメラI2Cの具体例。講師が2026-12-11に資料追加用に提供した画面で、撮影日・IDE/FSP版・撮影対象コミットは未確認。警告・エラーアイコンを含み、設定の妥当性・コード生成・ビルド・実機動作の成功証明にしない。原画像は無加工で保存し、CSSで必要部分を拡大表示。 -->
+
+---
+
 <!-- _class: i2c-guide -->
 
 ## 手順書をもとに、カメラI2Cを設定する

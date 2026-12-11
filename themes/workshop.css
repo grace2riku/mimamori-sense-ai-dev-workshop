@@ -86,3 +86,13 @@ section.i2c-guide td:nth-child(2) img { width: 1277px; left: -270px; top: -450px
 section.i2c-settings td:first-child img { width: 1216px; left: -260px; top: -390px; }
 section.i2c-settings td:nth-child(2) img { width: 912px; left: -145px; top: -180px; }
 section.i2c-guide > p:last-of-type { font-size: 19px; }
+
+/* FSP設定への入口。CPU0のツリーと設定領域を原画像から拡大表示する。 */
+section.fsp-entry { font-size: 25px; }
+section.fsp-entry table { display: table; width: 100%; table-layout: fixed; margin: 8px 0; }
+section.fsp-entry th { font-size: 22px; }
+section.fsp-entry td { position: relative; height: 270px; padding: 0; overflow: hidden; background: #f5f7f9; }
+section.fsp-entry td img { position: absolute; max-width: none; max-height: none; }
+section.fsp-entry td:first-child img { width: 1536px; left: 8px; top: -224px; }
+section.fsp-entry td:nth-child(2) img { width: 934px; left: -198px; top: -49px; }
+section.fsp-entry > p:last-of-type { font-size: 19px; }
