@@ -76,3 +76,12 @@ HTML出力は `dist/` に置くため、同じ相対パスで素材を参照で�
 - 原画像は無加工で保存。CSSで左はCPU0のプロジェクト名からconfiguration.xmlまで、右はFSP Configurationの設定領域とタブを拡大表示。数値の書き換え・画像合成なし。
 - 撮影日・IDE/FSP版・撮影対象コミットは未確認。提供日を撮影日とはしない。警告・エラーアイコンを含み、設定の妥当性・コード生成・ビルド・実機動作の成功の根拠にはしない。
 - 配置と説明の対応は[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で追跡。
+
+
+## model-deployment.svg（Issue #8）
+
+- 使用先：S28（PDFの29ページ目）。Phase 3 round1の学習・変換・組込み・実機確認を示す講座用の説明図。
+- 出典：元[Issue #147／PR #149](https://github.com/grace2riku/mimamori-sense/pull/149)、参照コミット `3afdb0219a3fe3fa906e22b3c60c387681be09e6` のPhase 3方針書と反映差分。対応は `docs/research.md` R13。
+- 2026-12-11に本講座用に作成。外部画像・実行画面・実測ログの転載なし。SVG内の文字・図形を編集可能。
+- 2026年6月の更新例で、8月のColab CLI導入とは時期が異なる。最終提出版のモデルや性能を保証する図ではない。
+- S27の操作例は原稿の表として配置。固定参照ガイドの要約で、端末画面や今回実行したログではない。認証情報・アカウント情報は掲載しない。

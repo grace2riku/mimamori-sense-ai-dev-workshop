@@ -96,3 +96,9 @@ section.fsp-entry td img { position: absolute; max-width: none; max-height: none
 section.fsp-entry td:first-child img { width: 1536px; left: 8px; top: -224px; }
 section.fsp-entry td:nth-child(2) img { width: 934px; left: -198px; top: -49px; }
 section.fsp-entry > p:last-of-type { font-size: 19px; }
+
+/* Colab操作とモデル反映の代表例。既存の本文サイズを保ち、出典だけ小さくする。 */
+section.colab-example, section.model-example { font-size: 25px; }
+section.colab-example table { font-size: 23px; width: 100%; }
+section.colab-example > p:last-of-type, section.model-example > p:last-of-type { font-size: 19px; }
+section.model-example img { display: block; margin: 8px auto; }

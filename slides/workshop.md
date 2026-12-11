@@ -413,35 +413,51 @@ mimamori>touch read
 
 「転倒を直接推論するモデル」と一括りにしない
 
-<!-- S26｜最終実装のREADMEに基づく整理。モデルの変遷はIssue #128/#147等で別途参照。講義では学習理論の詳細に入らない。 -->
+出典：[作品README（2ed7366）](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md)
+
+<!-- S26｜Issue #8、research.md R13。2ed7366のREADMEで人物検出と検出枠の縦横比・連続した結果による転倒判定を区別している。S28で扱う6月のround1更新例を最終提出版のモデル同一性の証拠とはしない。講義では学習理論の詳細に入らない。 -->
 
 ---
+
+<!-- _class: colab-example -->
 
 ## Colabの操作を開発環境に寄せる
 
-**当初：ブラウザ版Colab + Google Drive**
+**2026年8月：VS Code → WSL2のCLI → ColabのGPU**
 
-**変更後：VSCode → WSL2 → google-colab-cli → Colab**
+| 操作 | 導入時の手順例（google-colab-cli 0.6.0） |
+| --- | --- |
+| 学習を起動 | `colab exec` で `train_launch.py` を実行 |
+| ログを追う | `colab exec` で `poll.py` を実行 |
+| 成果物を回収 | `colab download` で学習済み重みをPCへ保存 |
 
-- 学習の起動・ログ確認・成果物回収をCLIから操作
-- Driveの認証など、人が担当する操作も残る
-- 環境構築と手順の記録：[Issue #179](https://github.com/grace2riku/mimamori-sense/issues/179)
+- 初回認証とDriveのアクセス承認は、人がブラウザで行う
+- 学習はColab側で実行。**成果物を回収してからセッションを停止**
 
-<!-- S27｜2026-08-09起票、8/10に手順・補助スクリプト追加。2d92106。学習自体をローカルで実施したという意味ではない。出典: docs/research.md R02。 -->
+導入時の疎通確認用の例。改修後の学習本体の通し実行は別途確認。
+
+出典：[元Issue #179](https://github.com/grace2riku/mimamori-sense/issues/179#issuecomment-5236011485) ／ [運用ガイド §4（e657904）](https://github.com/grace2riku/mimamori-sense/blob/e6579044cc82b18fa85e1e57ccb9bd943c40b577/doc/colab-cli-setup-guide/colab-cli-setup-guide.md)
+
+<!-- S27｜Issue #8、research.md R13。2026-08-09〜10の環境導入事例。2d92106は初版、レビュー後の採用参照版はPR #180のマージe657904。表は操作の要約で、引数・準備手順を省いた説明用表示。実行する場合は固定参照ガイド§3〜4の全手順を参照。train_launch.pyは本番学習ではなく疎通確認用。セッション作成、Drive承認、setup、準備セルとエラー確認、Drive保全確認を前提とし、回収はstopより先に行う。ログ追跡はpoll.pyであり、colab log（操作履歴）と区別。初回ADC認証とdrivemountの承認・Enter入力は人が担当する。最終コメントには環境構築まで実機で確認、学習本体は未検証とある。今回の資料作成でColabを起動・学習・認証したわけではない。次のS28はCLI導入前の6月の別事例。 -->
 
 ---
 
+<!-- _class: model-example -->
+
 ## 学習したモデルをマイコンに組み込む
 
-**学習 → 形式変換・量子化 → NPU向け変換 → 組込み**
+**2026年6月：学習・選定した人物検出モデルをマイコンに組み込む**
 
-- モデルと、後処理側のパラメータを合わせる
-- マイコン側のメモリ・処理時間の制約も確認する
-- 最後は実機のカメラ入力で結果を見る
+![w:1100 学習したround1の重みをTFLite INT8へ変換し、MERA生成コードと後処理設定を組み込み、実機で確認する流れ](../assets/model-deployment.svg)
 
-★ 代表的なモデル更新を1例に絞って補足
+- **モデルの更新に合わせて、人物の位置・大きさを計算する設定も変更する**
+- 実機確認の記録：`ai nms` で設定、`ai detect` で人物検出を確認
 
-<!-- S28｜Issue #128/#131/#147と提出版setup-guideを参照。量子化は扱う数値の精度を調整して実装負担を抑える工程と短く補足。途中のモデルの数値を最終版の性能として掲載しない。Q08。 -->
+PRには立位・転倒姿勢での人物検出を報告。転倒判定全体の精度とは別。
+
+出典：[元Issue #147／PR #149](https://github.com/grace2riku/mimamori-sense/pull/149) ／ [反映コミット 3afdb02](https://github.com/grace2riku/mimamori-sense/commit/3afdb0219a3fe3fa906e22b3c60c387681be09e6)
+
+<!-- S28｜Issue #8、research.md R13。8月のCLI導入より前の、2026-06-07のモデル反映例。採用モデルはPhase 3 round1、yolo-fastest-person-192_final-phase3r1.weights。方針書§6.1.3の採用決定とPR #149の差分を照合。darknet→Keras→TFLite INT8、Velaでの互換性確認、RUHMI/MERA 2.6.0の生成物、後処理のscale/zero_pointとanchorsを更新。量子化は数値を8ビット整数で表す工程と補足する。学習時点のmAP等や単発の検出scoreを最終提出版の性能・転倒判定精度とはしない。PR本文のビルド・実機確認は当時の報告で、今回の再測定ではない。後処理パラメータの具体値はR13に記録。図は公開記録に基づく説明図で実行画面ではない。CLIでこのround1を学習したとは説明しない。 -->
 
 ---
 

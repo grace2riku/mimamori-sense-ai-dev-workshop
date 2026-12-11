@@ -307,3 +307,64 @@ RA8P1 MCU自体のHardware ManualはボードUMと別文書。検索ではR01UH1
 - 警告／エラーアイコンは表示されたまま扱い、設定・コード生成・ビルド・実機動作の成功の証拠とはしない。
 - S19aを追加して全41枚。既存の管理IDは維持し、構成表にPDFページとの対応を記載。追加説明を含む時間調整はIssue #14のリハーサルで行う。
 - 検証：HTML生成成功。PDF生成はサンドボックス内のブラウザ起動失敗後、許可済みの `npm run build:pdf` をサンドボックス外で実行して成功。PDF全41ページと原稿の41枚を照合し、20〜22ページをPNG化して導入・カメラ設定2枚の文字、画像、余白、ページ送りを目視確認。`git diff --check` も問題なし。全編の配布前確認・リハーサルはIssue #14で継続する。
+
+
+## R13. Colab操作とモデル組込みの代表例（Issue #8）
+
+確認日：2026-12-11。公開Issue・PR・固定参照ファイルを照合。S26〜S28に反映。今回、Colabの認証・学習、モデル変換、ファームウェアのビルド・実機測定は行っていない。
+
+### 代表例の選定と時期
+
+- 元Issue #128は初回の学習・デプロイ、#131は精度改善の目標と候補を含む。今回の代表例は、採用モデル、更新差分、実機確認報告が揃う[元Issue #147](https://github.com/grace2riku/mimamori-sense/issues/147)／[PR #149](https://github.com/grace2riku/mimamori-sense/pull/149)とした。
+- モデル反映は2026-06-07。Colab CLI導入（元Issue #179）は2026-08-09〜10。S27とS28は操作環境の工夫とモデル反映の別事例として日付を表示する。6月のround1を8月導入のCLIで学習したという説明にはしない。
+- 作品の処理概要は[README（2ed7366）](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md)を参照。人物検出モデルの出力を受け、検出枠の縦横比と連続した結果から転倒状態を判定する。6月のモデル更新履歴から、最終提出版のモデルが同一であるとは推定しない。
+
+### S27：CLIの操作例
+
+初版は `2d921061db7d9fb47a9a7a5f06fcdf992b02d4c6`。その後レビューで準備手順・保存先などが変更されているため、説明の採用参照版は[PR #180](https://github.com/grace2riku/mimamori-sense/pull/180)のマージコミット `e6579044cc82b18fa85e1e57ccb9bd943c40b577` とする。
+
+根拠：[運用ガイド §3〜4](https://github.com/grace2riku/mimamori-sense/blob/e6579044cc82b18fa85e1e57ccb9bd943c40b577/doc/colab-cli-setup-guide/colab-cli-setup-guide.md)。導入当時のgoogle-colab-cli 0.6.0の記録であり、現行版の操作保証ではない。
+
+| 紹介する操作 | 固定参照ガイドの記載 | 掲載時の扱い |
+| --- | --- | --- |
+| 学習起動 | §4⑦：`colab --auth=adc exec -s trainer -f dataset/scripts/colab_cli/train_launch.py --timeout 300` | 疎通確認用の起動例。本番学習の完走例とはしない |
+| ログ追跡 | §4⑧：同じexecで `dataset/scripts/colab_cli/poll.py` を実行 | 学習ログと完了・失敗状態を確認。`colab log` は操作履歴であり用途が異なる |
+| 成果物回収 | §4⑩：`colab --auth=adc download -s trainer /content/backup_smoke/xxx_final.weights ./xxx_final.weights` | xxxはガイドの仮名。実際の生成ファイル名に合わせる。stopの前に回収する |
+
+S27の表は引数を省いた操作の要約であり、コピーして通し実行する手順書ではない。前提はセッション作成、Drive承認、setup、準備セルとエラー確認、学習前後のDrive保全確認。完全な手順は出典に委ねる。
+
+- 学習処理の実行先はColab GPUランタイム。開発PCのWSL2からCLIで操作する。
+- 初回ADC認証はブラウザでアカウント選択・承認と認証コード入力が必要。Driveマウントにもブラウザでの承認とターミナルのEnter入力が残る。このプロジェクトの当時の運用として説明し、一般にAIが認証を代行できないという仕様には広げない。
+- [総括コメント](https://github.com/grace2riku/mimamori-sense/issues/179#issuecomment-5235650293)は環境構築、データ展開、準備セル、ガードの動作を報告。[マージ後の最終コメント](https://github.com/grace2riku/mimamori-sense/issues/179#issuecomment-5236011485)では環境構築まで実機確認、改修後の学習本体は未検証と明記。環境の動作確認と、本番学習・評価・変換の通し実行成功を区別する。学習時間の見積もりやレビュー件数を効果の測定値として掲載しない。
+
+### S28：Phase 3 round1のモデル反映
+
+参照コミット：PR #149のマージ `3afdb0219a3fe3fa906e22b3c60c387681be09e6`（2026-06-07）。
+
+| 工程 | 確認した記録・差分 |
+| --- | --- |
+| 学習・選定 | 同版の[Phase 3方針書 §6.1.1〜6.1.3](https://github.com/grace2riku/mimamori-sense/blob/3afdb0219a3fe3fa906e22b3c60c387681be09e6/doc/report/f003_03j_person_detection_phase3_plan.md)にround1の評価と採用決定。重み名は `yolo-fastest-person-192_final-phase3r1.weights` |
+| 変換 | PR #149にdarknetの重み→Keras→TFLite INT8、Vela互換性確認、RUHMI/MERA 2.6.0での再生成を報告 |
+| モデル組込み | `dataset/models/yolo_fastest_person_darknet_int8.tflite` と `mera/` の6ファイルを更新。バイナリモデルの中身を再検証したものではない |
+| 後処理整合 | `fall_detection_postprocess.h`のscale/zero_point、同`.c`のアンカーを更新。PRの差分と説明が対応 |
+| 実機評価 | PR本文にe2 studioビルド成功、`ai nms`の設定反映、`ai detect`で立位・転倒姿勢の人物検出を報告。今回の実機再現結果ではない |
+
+[PR #149の差分](https://github.com/grace2riku/mimamori-sense/pull/149/files)で確認した後処理の具体例：
+
+- Branch0のscale/zero_point：`0.11560755 / 31` → `0.10168789 / 32`。
+- Branch1：`0.13658379 / 49` → `0.11527412 / 36`。
+- Branch0のアンカー：`(89,66), (106,127), (167,155)` → `(50,121), (121,109), (155,166)`。
+- Branch1：`(8,20), (25,53), (46,114)` → `(8,20), (25,55), (81,63)`。
+- S28では初心者向けに「モデルの更新に合わせて、人物の位置・大きさを計算する設定も変更する」と表記する。モデル名・round1と量子化パラメータ・アンカーの詳細は発表者メモと本記録に残す。モデルの差し替えに合わせて後処理側も揃える点を主題とする。
+
+学習時の指標は6月の評価条件に依存し、最終提出版の性能ではない。方針書ではRecallの目標未達、round2との評価データ条件の違いも記録されているため、性能比較表や「構造上これ以上改善不能」という断定は講座へ転載しない。PRの単発の検出scoreを転倒判定全体の精度にも置き換えない。モデル反映を通した開発工程の例に限定する。
+
+工程図は `assets/model-deployment.svg`。公開記録をもとに講座用に作成した説明図で、スクリーンショットや実測ログではない。
+
+
+### 資料の検証と残作業
+
+- HTML・PDF生成成功。原稿とPDFはともに41枚で、ページ追加なし。
+- S26〜S28（PDFの27〜29ページ）をPNG化して文字・図・出典・余白を目視確認。はみ出し・画像抜けなし。
+- SVGのXML構文、原稿内のローカル画像参照、`git diff --check` を確認。
+- Issue #8の資料反映を準備済み。対応コミットまたはPRのIssueへの紐づけはコミット・プッシュ後に行う。全編の配布前確認・リハーサルはIssue #14で継続する。
