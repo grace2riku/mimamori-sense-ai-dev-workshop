@@ -12,7 +12,7 @@
 - [セットアップ手順書](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/setup-guide.md): CPU0/CPU1・e2 studio内のプロジェクト名と提出版の構成を確認
 - [操作マニュアル](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/operation-manual.md)、[動作評価手順書](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/evaluation-guide.md): 既存READMEからの参照先。講座の写真・実演例を選ぶ段階で詳しく照合する
 
-公式ページのキット構成には拡張ボードの種類で記載が揺れる箇所があるため、講座の実機構成は対象プロジェクトの手順書・写真を優先する。マニュアルのページ数は未確認。
+公式ページのキット構成には拡張ボードの種類で記載が揺れる箇所があるため、講座の実機構成は対象プロジェクトの手順書・写真を優先する。マニュアルの版・参照箇所・実ページ数の追補はR11を参照。
 
 ## R02：Colab CLIへの移行（Q04）
 
@@ -226,3 +226,70 @@ mimamori>touch read
 - S17は実在Issueの要約、S23は異常観測の要約、S24は実ログ抜粋と完了報告。S32のLCD質問は教材用の架空例のまま区別する。
 
 掲載方針：実ログと公開Issueの報告を根拠に事例を示し、AIへの共有は講師の記憶として明記する。実測時コミットは講師にも不明のため未特定のまま残し、コード参照版を実測版に読み替えない。この限界を明記してIssue #7の資料反映を完了とする。
+
+## R11：採用サンプル・e2 studio・参照資料（Issue #6）
+
+確認日：2026-12-10。2026-12-11に講師提供画像と設定経緯を追補。S19〜S21・S34に反映。Issue #7のタッチ事例は変更しない。
+元プロジェクトの固定参照版は [`2ed736657c396a204c8e81cbb5e3ada080f51ac1`](https://github.com/grace2riku/mimamori-sense/commit/2ed736657c396a204c8e81cbb5e3ada080f51ac1)。これは調査対象ファイルの版であり、初回採用時・画面撮影時・実機測定時の版ではない。
+
+### サンプル名・版と、確認できた利用範囲
+
+| サンプル | 上流の版・参照コミット | 本体との関係と証拠 |
+| --- | --- | --- |
+| `lvgl/lv_port_renesas_ek_ra8p1` | 更新前 `522075e5303228b6576cc399a82fe5adad35693e`（FSP 6.2.0）→更新後 `6ab5aa5a925025bd086127089faeb6f9765d801b`（FSP 6.3.0） | 表示系の移植元。本体コミット `6308de26dfceca59defd0b2373e27785738487ec` の差分で `glcdc_port.c` の変更、`dave2d_cache_management.c` の追加、FreeRTOS計測フックと設定の取り込みを確認。レポート§3は採用／見送りを区別 |
+| `renesas/ra-fsp-examples` の `example_projects/ek_ra8p1/_quickstart/quickstart_ek_ra8p1_ep` | `v6.3.0.example.1`、`a7f7046a1f501de9bc71bf393a453851a2ca6d14`（FSP 6.3.0） | カメラ用I2C設定等の参照元。元Issue #11の手順書が参照先と本体に設定する値を明記。#139の比較レポートはFSP 6.4.0へ移行しない判断を記録。プロジェクト全体をそのまま採用した証拠とはしない |
+
+根拠：
+
+- [本体の取り込みコミット 6308de2](https://github.com/grace2riku/mimamori-sense/commit/6308de26dfceca59defd0b2373e27785738487ec)：差分まで確認。レポート記載日は6/2、コミット日時は6/2 16:02 UTC（6/3 01:02 JST）。日付を初回採用日として流用しない。
+- [LVGL更新レポート](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/analysis_report/lv_port_renesas_ek_ra8p1_update_report.md)：§1.1の版、§3の本体への反映。OSPI対応等はこの更新では見送り。後日のOSPI採用有無をこの判断から断定しない。更新前の版は確認できたが、初回採用日・最初の取り込みコミットは未特定。
+- [Quickstart比較レポート](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/analysis_report/quickstart_ek_ra8p1_ep_update_report.md)：§1.1、§2〜3。記録上の環境はe2 studio 2025-12、FSP 6.3.0。今回最新版との差分を再計算したものではない。
+- [元Issue #11](https://github.com/grace2riku/mimamori-sense/issues/11)と[操作手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/fsp-setup-guide/issue-11-i2c-master-camera.md)：参照プロジェクトとの比較、手順1〜2、生成ファイルの対応。
+
+「Renesasのサンプルから始めた」「OSを含む構成を出発点にした」は従来の講師談。LVGL移植サンプルの公開元はLVGLのリポジトリなので、S19では名称を分けた。FreeRTOSフックは当時の取り込み例であり、最終提出版CPU0のOSをFreeRTOSとは説明しない。参照ディレクトリの存在だけから、RUHMIを含む全コードの採用を推定しない。
+
+### 操作手順書とカメラ用I2Cの設定画面を対応づける
+
+S21で示すピン設定の対象：`e2studio_CPU0/configuration.xml` → **Pins** → **Peripherals > Connectivity:IIC > IIC1**。手順書に記載されたSDA1=P511、SCL1=P512と、ボード端子をつなぐ説明を選んだ。クロックツリー全体の詳細は本編に追加しない。
+
+| 段階 | 確認箇所（固定参照版2ed7366） | 講座で説明すること |
+| --- | --- | --- |
+| 設定 | 操作手順書の手順1・2、`configuration.xml` のFSP 6.3.0指定、`g_i2c_master_camera`、SYS_I2Cのピン名 | ピン・ドライバ・コールバック名を設定する |
+| 生成 | [pin_data.c L241–249](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/ra_gen/pin_data.c#L241-L249) | P511/P512がIIC周辺機能として出力されている |
+| 生成 | [hal_data.c L419–467](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/ra_gen/hal_data.c#L419-L467) | Channel 1、Standard、7bitアドレス0x3C、`i2c_camera_callback`への参照。設定上の100kHzと生成コメントの計算値97809bps、実測値は別 |
+| 追加処理 | [camera_thread_entry.c](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/src/camera_thread_entry.c) | ユーザー側の処理が生成された構成とドライバを使って読み書きする。画像転送自体をI2Cで行う説明ではない |
+
+注意：初期手順書にはタッチとカメラが別チャネルという記述があるが、参照版の `camera_thread_entry.c` は両者のIIC1共有と切り替えを説明する。初期の設計案を最終構成として再掲しない。今回確認したのは文書・ソースであり、コード再生成や実機試験はしていない。
+
+2026-12-11講師確認：カメラI2C設定は `issue-11-i2c-master-camera.md` の操作手順書をベースに行った。講師提供の4枚をS20・S21に掲載する。従来の「代表1枚」案から、手順書→プロパティ→ピンを対応づける2ページ構成へ変更した。撮影日・e2 studio/FSPの版・撮影対象コミットは未確認で、過去に実際に操作した瞬間のキャプチャとは断定しない。
+
+| 画像 | 目視照合した内容 | 使用先 |
+| --- | --- | --- |
+| `doc_issue-11-i2c-master-camera.png` | 操作手順書1-2のGeneral表。Name、Channel、Rate等を指示 | S20左 |
+| `camera_プロパティ_1.png` | Name=g_i2c_master_camera、Channel=1、Rate=Standard、Custom Rate=0、Rise/Fall Time=120、Duty Cycle=50 | S20右 |
+| `camera_プロパティ_2.png` | Slave Address=0x3C、Address Mode=7-Bit、Timeout Mode=Short Mode、Timeout during SCL Low=Enabled、Callback=i2c_camera_callback、Priority 4、SCL1=P512、SDA1=P511 | S21左 |
+| `pin_iic1.png` | PinsのIIC1でSCL1=P512、SDA1=P511 | S21右 |
+
+保存先は `assets/issue-6/`。日本語ファイル名の参照はGit上のNFC表記に統一。画面の表示値と手順書の指示が対応することを確認した。手順書画像のURLはmainのため、固定参照版2ed7366を画像撮影時のコミットとはしない。
+
+元画像にはClocks/Pinsやプロジェクトに警告・エラーアイコンが見える。原因は未調査。値の対応を示す画像であり、全設定の妥当性・コード生成／ビルド成功・実機動作を証明するものではない。画面の必要箇所をCSSで拡大表示し、原画像は無加工で保持する。新たな実機試験・コード生成は実施していない。
+
+GUIへの入口（e2 studioトップ→CPU0のconfiguration.xml→FSP Configuration）は講師指定により別の[Issue #17](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/17)で管理する。今回提供の `assets/e2_studio_top.png` と `assets/cpu0_config_top.png` は素材として保存し、導入スライドへの配置は同Issueで行う。
+
+### マニュアルと回路図：今回照合した版
+
+| 文書 | 版・文書番号 | 参照箇所と用途 | ページ数の扱い |
+| --- | --- | --- | --- |
+| [EK-RA8P1 v1 User’s Manual](https://www.renesas.com/en/document/mat/ek-ra8p1-v1-users-manual) | Rev.1.04、R20UT5309EG0104、2025-10-10 | §8.3、Table 36、本文p.49＝PDFの53枚目。カメラJ35-20のSCL=P512、J35-21のSDA=P511を実ページで目視照合。§10、本文p.53＝PDFの57枚目はDesign Packageの案内 | 公式PDFを取得し `pypdf.PdfReader` で**全60枚**を実測。本文の「Page … of 54」と混同しない。スライド本文には総数を載せない |
+| `EK-RA8P1` 回路図、`ek-ra8p1-v1-schematic.pdf` | ローカルDesign Packageの表紙：Document Number `d019752_04_S11`、Version `1003`、Product Issue `mp`、Variant `customer`、改訂欄 `1.0 MP Release`（4 Mar 2025） | 表紙の目次で9枚目「RA8P1 MCU - Ports」、15枚目「CEU Camera」、18枚目「Audio Devices」を特定。今回のピン説明の公開根拠は上記UMを使用 | ローカルPDF全18枚を実測。版情報はローカル所蔵版で、講師が開発時にAIへ渡した版と同一かは未確認 |
+
+公式UM取得日：2026-12-10。SHA-256：`ac00c271931c806c1ad7e993a1a3cb9abcac89e10e8ee706bb1f8736ba8ebf8a`。取得URLの内容は将来更新され得るため、文書番号・版と照合する。回路図・UMのPDFやページ画像はリポジトリに追加しない。回路図の配布条件が未確認であることと、UMの公開リンクから参照できることを区別する。
+
+RA8P1 MCU自体のHardware ManualはボードUMと別文書。検索ではR01UH1064EJ0130が見つかったが、今回本文の取得・検証ができていないため、ページ数・クロック章のページや開発時の参照版を確定値として載せない。
+
+### 講師経験と公開根拠の区別・残作業
+
+- 講師談（brief.md）：Renesas側へログインして回路図を取得し、ローカルに保存してAIに読ませた。
+- 公開根拠：UM §10のDesign Package案内と、今回照合したTable 36。これは過去のダウンロード・AIへの共有操作を立証するログではない。
+- 未確認：初回採用時の厳密な版／取り込みコミット、当時AIへ渡したマニュアル・回路図の版、画像撮影時のIDE/FSP版・コミット。推測では補わない。
+- Issue #6の完了条件照合：使用・取り込みを確認できたサンプルの版・コミット・範囲、設定画面と生成コードの関係、マニュアルの版・参照ページ・実測枚数、講師経験と公開根拠の区別、原稿と関連文書への反映を確認。初回採用日・最初の取り込みコミット等は確認済みの更新時点の採用根拠とは区別し、未確認のまま明記する。GUIへの入口はIssue #17の範囲とする。
