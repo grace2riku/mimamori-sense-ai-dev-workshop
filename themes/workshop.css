@@ -115,3 +115,9 @@ section.os-migration table { width: 100%; font-size: 24px; }
 section.os-migration th, section.os-migration td { padding: 8px 12px; }
 section.os-migration > p { margin: 12px 0; }
 section.os-migration > p:last-of-type { font-size: 19px; }
+
+/* 設定案内への講師の評価を3点で示す。 */
+section.settings-surprises { font-size: 24px; }
+section.settings-surprises li { margin: 12px 0; }
+section.settings-surprises code { font-size: 20px; }
+section.settings-surprises > p:last-of-type { font-size: 18px; }
