@@ -396,13 +396,49 @@ AIが作業時に参照する、継続的な指示を置くMarkdownファイル�
 
 **NT-Shell = シリアル経由で確認コマンドを実行する窓口**
 
-- 見守り機能をまとめる前に、周辺機能を確認する
+- 採用理由：カメラ・LCD・タッチなどの要素技術を、シリアルコンソールのコマンドで確認したかった
 - AIに、各機能を試すコマンドと確認用コードを依頼
 - 人が端末を操作して、表示・音・ログを確認する
 
 タッチの実例：`touch status` で状態、`touch read` で座標を確認
 
 <!-- S22｜一般的な分担は講師談。コマンドの実装は元PR #201の9e6b6098a427149f4ec5f64090ffcf00dc0db9ca、e2studio_CPU0/src/port/lv_port_indev.cのtouch_cmd_status / touch_cmd_read / usrcmd_touchで照合。機能単体の確認口は、統合後の不具合調査にも使える。実機ログとの対応はresearch.md R10。 -->
+
+---
+
+<!-- _class: ntshell-help -->
+
+## helpで確認できるコマンド一覧
+
+ソースで確認した表示の全文（見出し・区切り線＋19コマンド）
+
+```text
+Available commands:
+-------------------------------------------
+  ai           AI inference: ai model|config|preproc|status|time|detect|nms
+  alarm        Alarm tone: alarm start|stop|status|pattern|wave|amp|volume
+  audio        Audio out: audio status|init|start|stop|tone|volume|mute|reg
+  camera       Camera: camera thread|phy|csi|sensor|status|start|stop|capture|info|fb|display|test
+  dave2d       Dave2D GPU: dave2d status|integration|test|bench
+  display      GLCDC display: status|fb|dbuf|reg|fbstat|blank|pins|signals|test|backlight
+  fall         Fall detection: fall status|count|threshold|set|reset|log|display
+  help         Show available commands
+  info         Show system information (info sys|ver)
+  led          LED control: led list | led <id> <on|off|toggle|blink>
+  lvgl         LVGL control: lvgl status|mem|screen|conf|testpat
+  md           Dump memory: md <addr> [length]
+  mr           Read memory: mr <addr> [size(1|2|4)]
+  mw           Write memory: mw <addr> <val> [size] [count]
+  reset        Reset the system
+  sdram        SDRAM control: sdram status|check|map|test
+  time         Time: time | time set YYYY-MM-DD hh:mm:ss | time status
+  touch        Touch panel: touch status|info|read|mon
+  version      Show firmware version
+```
+
+出典：[mainのコマンド定義](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/src/usrcmd.c#L141)（2ed7366）。実機ログではなく、定義された表示の転記。
+
+<!-- S22a｜Issue #23。講師の全文掲載指定により21行を省略せず転記。対象版は講師指定のmain最新、2026-12-12確認時点の2ed736657c396a204c8e81cbb5e3ada080f51ac1。cmdlistとusrcmd_helpの書式を照合。入力行・プロンプトは付け足さない。診断サブコマンドの一部は既定ビルドで無効なため、全機能が実行可能とは説明しない。実機ログの取得元・取得日は未確認。採用理由はIssue本文の講師指定として前ページS22へ反映。research.md R19。 -->
 
 ---
 

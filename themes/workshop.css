@@ -155,3 +155,9 @@ section.project-skills td:first-child { width: 39%; }
 section.project-skills > p { margin: 10px 0; }
 section.project-skills > ul { margin: 8px 0; }
 section.project-skills > p:last-of-type { font-size: 18px; }
+
+/* help全文21行を1ページで表示する。 */
+section.ntshell-help { font-size: 24px; padding: 38px 64px; }
+section.ntshell-help pre { font-size: 17px; line-height: 1.15; margin: 8px 0; }
+section.ntshell-help > p { margin: 8px 0; }
+section.ntshell-help > p:last-of-type { font-size: 18px; }

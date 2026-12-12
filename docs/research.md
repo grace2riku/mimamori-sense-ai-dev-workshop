@@ -645,3 +645,51 @@ GitHubの再帰ツリー（`truncated: false`）でスキルとカスタムコ�
 - HTML・PDF生成に成功。PDFは45ページを維持。PDF生成時のブラウザ起動はサンドボックス内で失敗したため、許可済みのサンドボックス外ビルドで再実行した。
 - S18（PDF22ページ）を画像化し、3件の表・補足・出典・ページ番号の表示を目視確認。出典3件のPDFリンクが固定コミットを指すことも確認。
 - `git diff --check` に問題なし。専用CSSクラスはS18だけに適用。
+
+## R19：NT-Shellの採用理由とhelp実行ログ（Issue #23）
+
+確認日：2026-12-12。対象は「NT-Shellで要素技術を確認する」。Issue本文ではS23とあるが、現原稿の管理IDはS22。既存IDを変更せずタイトルで対応する。
+
+- 採用理由は[講座Issue #23](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/23)の講師指定：「カメラ、LCD、タッチなど、MimamoriSenseの要素技術をシリアルコンソールからのコマンドで確認できるようにしたかったため」。原稿では短く言い換えて反映。
+- 公開リポジトリの再帰ツリー（参照コミット`2ed736657c396a204c8e81cbb5e3ada080f51ac1`）から関連文書を探し、[doc/question/ntshell_migration.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/question/ntshell_migration.md)を確認。「動作確認」に`ra8p1> help`の表示例があるが、移植提案内の例であり、実機で取得した記録や対象ファームウェアの版は確認できない。掲載する実行結果として採用しない。
+- GitHub Issue検索（`help`、`mimamori>help`、`help in:comments`）と[元Issue #182のコメント](https://github.com/grace2riku/mimamori-sense/issues/182)も確認。`help / info / led`の動作確認OKという報告はあるが、helpの出力全文ではない。
+- 上記で掲載可能な実行ログは特定できていない。コード上の登録コマンドから実行結果を再構成せず、講師へログと対象ファームウェアのコミット／タグを確認中（Q16）。資料の参照コミットと実行時ファームウェアの版を混同しない。
+- 初回調査時点では採用理由のみ反映。以下の追補で対象版とhelpの文面を確認したが、実機実行ログの掲載・取得元の記録は未完了。
+
+### main最新のhelp文面の確認
+
+講師指定により対象版を元プロジェクトのmain最新とする。2026-12-12にブランチ参照を取得し、`2ed736657c396a204c8e81cbb5e3ada080f51ac1`を指すことを確認。これは掲載対象の指定であり、実機への書き込み・実行の報告ではない。
+
+- [usrcmd.c](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/src/usrcmd.c#L141)：`cmdlist[]`に19件を登録。`usrcmd_help()`（L246以降）は、引数なしでは見出し・区切り線を表示後、登録順にコマンド名（左寄せ12桁）と説明を出力する。
+- [usrcmd.h](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/src/usrcmd.h)：`NTSHELL_CMD`は名前・説明・ハンドラをそのまま登録するマクロ。テーブルとhelpの列挙部分には条件付き除外がない。
+- [diag_config.h](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/e2studio_CPU0/src/diag_config.h)：一部の診断サブコマンドは既定ビルドでは無効。helpに名前が出ることと、列挙された全サブコマンドを実行できることは区別する。
+
+以下はソースに定義された表示を転記したもの。実機取得ログではない。プロンプトや起動メッセージは付け足さない。
+
+```text
+Available commands:
+-------------------------------------------
+  ai           AI inference: ai model|config|preproc|status|time|detect|nms
+  alarm        Alarm tone: alarm start|stop|status|pattern|wave|amp|volume
+  audio        Audio out: audio status|init|start|stop|tone|volume|mute|reg
+  camera       Camera: camera thread|phy|csi|sensor|status|start|stop|capture|info|fb|display|test
+  dave2d       Dave2D GPU: dave2d status|integration|test|bench
+  display      GLCDC display: status|fb|dbuf|reg|fbstat|blank|pins|signals|test|backlight
+  fall         Fall detection: fall status|count|threshold|set|reset|log|display
+  help         Show available commands
+  info         Show system information (info sys|ver)
+  led          LED control: led list | led <id> <on|off|toggle|blink>
+  lvgl         LVGL control: lvgl status|mem|screen|conf|testpat
+  md           Dump memory: md <addr> [length]
+  mr           Read memory: mr <addr> [size(1|2|4)]
+  mw           Write memory: mw <addr> <val> [size] [count]
+  reset        Reset the system
+  sdram        SDRAM control: sdram status|check|map|test
+  time         Time: time | time set YYYY-MM-DD hh:mm:ss | time status
+  touch        Touch panel: touch status|info|read|mon
+  version      Show firmware version
+```
+
+講師の全文掲載指定により、S22の次にS22aを追加。見出し・区切り線・19コマンドの21行を、説明文も含めて省略せず掲載。文面の確認に実機は不要だが、Issueの「実行結果」掲載条件を満たすには実機ログが必要。対象版は確定済み、実行ログの取得元・取得日は未確認として残す。
+
+検証：HTML・PDF生成成功（全46ページ）。採用理由はPDF27ページ、help全文は28ページ。21行が調査記録と一致すること、全文・出典・フッターが重ならず表示されることを確認。`git diff --check`に問題なし。
