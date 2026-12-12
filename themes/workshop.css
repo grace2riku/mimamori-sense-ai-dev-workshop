@@ -102,3 +102,9 @@ section.colab-example, section.model-example { font-size: 25px; }
 section.colab-example table { font-size: 23px; width: 100%; }
 section.colab-example > p:last-of-type, section.model-example > p:last-of-type { font-size: 19px; }
 section.model-example img { display: block; margin: 8px auto; }
+
+/* 白画面の観測と当時の推測を、1ページで区別して示す。 */
+section.white-screen { font-size: 25px; }
+section.white-screen table { width: 100%; }
+section.white-screen th, section.white-screen td { padding: 7px 12px; }
+section.white-screen > p { margin: 12px 0; }
