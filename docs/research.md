@@ -586,3 +586,30 @@ Issue #13の技術的な確認・原稿反映は上記の範囲で実施済み�
 - 原稿とPDFは45枚。追加4枚はPDFの10〜13ページ。既存の管理IDは維持し、構成表とREADMEの枚数を更新。
 - 検証：HTML生成成功。PDF生成はサンドボックス内でブラウザを起動できず、許可済みの `npm run build:pdf` をサンドボックス外で再実行して成功。追加4ページと前後の9・14ページをPNG化し、図・日本語・写真・出典・ページ番号の表示と挿入順を目視確認。
 - 章別時間は据え置き。4枚追加後の所要時間と全編の配布前確認はIssue #14で扱う。
+
+## R17：指示ファイルの記載先と役割（Issue #21）
+
+確認日：2026-12-12。S16へ、この開発でのClaude Code／Codexと指示ファイルの対応、ファイルの役割を追記。スライド追加はなく全45枚、S16はPDFの20ページ。
+
+### 確認した実プロジェクトの記録
+
+参照コミット：`2ed736657c396a204c8e81cbb5e3ada080f51ac1`。これは今回照合した文書の版であり、開発開始時の記載内容を証明するものではない。
+
+- [CLAUDE.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/CLAUDE.md)：リポジトリ直下。blob `0bc7bae60094b117355a2d46282289ffe54e8f2d`。
+- [AGENTS.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/AGENTS.md)：リポジトリ直下。blob `771b0fdbbf260940ed495779b9e7581caf50f758`。
+- 両ファイルの概要は開発時の標準ルールを定義。プロジェクト構造の節で `doc/product-requirements.md` を要求定義書として案内。成果物の検証や実装前の設計ルールも記載している。
+- [doc/product-requirements.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/product-requirements.md)：blob `746936214d35ff07655f646564af3297dea98fe2`。§1.2〜1.3に目的・μT-Kernel 3.0・コンテスト・EK-RA8P1を記載。目的の詳細を両指示ファイルへ直接列挙したかのようには説明しない。
+- S16の目的・制約は既存の講師談の整理を維持し、初回プロンプトや指示ファイルからの逐語引用とはしない。
+- 両指示ファイルの末尾には参考として残した初回版があり、FreeRTOSの記載を含む。現在の構成として転載しない。白画面についての断定的な記述も、本Issueの説明へ転用しない。
+
+### 一般的な役割の根拠
+
+- [Claude Code公式：How Claude remembers your project](https://code.claude.com/docs/en/memory)：CLAUDE.mdはプロジェクトの継続的な指示・文脈を渡すMarkdownファイル。
+- [OpenAI公式：Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)：AGENTS.mdでプロジェクトの指示・文脈を与え、作業前に読み込む。
+- 上記公式文書を2026-12-12に確認。S16はこの開発での使い分けとして示し、ファイル名の排他性や、記載したルールの遵守保証は主張しない。読み込み優先順位等の詳細は今回の説明対象外。
+
+### 検証
+
+- HTML生成と、許可済みのサンドボックス外PDF生成に成功。PDFは45ページのまま。
+- S16（PDFの20ページ）を画像化し、対応表、役割説明、目的・制約、要求定義書への参照、出典とページ番号が欠けずに表示されることを目視確認。
+- `git diff --check` に問題なし。専用CSSクラスはS16だけに適用。

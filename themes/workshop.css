@@ -138,3 +138,11 @@ section.source-page > p > img {
   object-fit: contain;
 }
 section.source-page footer { left: 40px; bottom: 14px; font-size: 14px; }
+
+/* 指示ファイルの対応と要求定義書への参照を1枚で示す。 */
+section.project-instructions { font-size: 24px; }
+section.project-instructions table { width: 100%; font-size: 24px; margin: 8px 0; }
+section.project-instructions th, section.project-instructions td { padding: 5px 12px; }
+section.project-instructions > p { margin: 10px 0; }
+section.project-instructions > ul { margin: 8px 0; }
+section.project-instructions > p:last-of-type { font-size: 18px; }

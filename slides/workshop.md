@@ -253,16 +253,27 @@ footer: MimamoriSense / 講座資料・作成中
 
 ---
 
+<!-- _class: project-instructions -->
+
 ## 最初に、目的と制約を伝える
 
-AIに共有した前提
+**前提や開発ルールを、AIへの指示ファイルに残す**
 
-- TRONプログラミングコンテストに応募する
-- RTOSとしてTRON系の **μT-Kernel 3.0** を使う
-- 評価ボードと周辺機器を指定する
-- AIを活用した作品にする
+| この開発で使ったエージェント | 記載先（プロジェクト直下） |
+| --- | --- |
+| Claude Code | `CLAUDE.md` |
+| Codex | `AGENTS.md` |
 
-<!-- S16｜講師談。実際の初回プロンプトの引用ではなく、伝えた要件の整理。TRONを単一のOS名として扱わない。 -->
+AIが作業時に参照する、継続的な指示を置くMarkdownファイル。開発ルールや参照文書を残し、次の作業でも前提を共有する。
+
+- 目的：TRONプログラミングコンテストに、AIを活用した作品で応募
+- 制約：μT-Kernel 3.0を使い、評価ボード・周辺機器を指定
+
+目的・要件の詳細は `doc/product-requirements.md` に記載し、両ファイルから参照。
+
+出典：[CLAUDE.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/CLAUDE.md) ／ [AGENTS.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/AGENTS.md) ／ [要求定義書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/product-requirements.md)（参照版 `2ed7366`）
+
+<!-- S16｜Issue #21。目的・制約の箇条書きは講師が伝えた要件の整理であり、初回プロンプトや指示ファイル本文の引用ではない。2026-12-12に元プロジェクトのルートCLAUDE.md・AGENTS.mdとdoc/product-requirements.mdを2ed736657c396a204c8e81cbb5e3ada080f51ac1で照合。両指示ファイルは標準ルールを定義し、要求定義書を案内している。要求定義書§1.2〜1.3に目的・μT-Kernel・コンテスト・ボードを記載。対応表はこの開発での使い分けを示す。全製品・全バージョンでファイル名が排他的という説明にはしない。指示ファイルはAIに渡す文脈で、遵守を機械的に保証する設定ではない。両ファイル末尾には参考として残した初回版（FreeRTOS記載）があるため、現在構成の根拠として引用しない。一般的な役割の出典：https://code.claude.com/docs/en/memory 、https://learn.chatgpt.com/docs/agent-configuration/agents-md （確認日2026-12-12）。詳細はresearch.md R17。 -->
 
 ---
 
