@@ -25,7 +25,7 @@ Renesas社製評価ボードで「家庭内見守り端末」をテーマに、A
 | パス | 内容 |
 | --- | --- |
 | [docs/brief.md](docs/brief.md) | 講師からの構成案・制作条件 |
-| [docs/outline.md](docs/outline.md) | 90分の時間配分案と41枚の構成 |
+| [docs/outline.md](docs/outline.md) | 90分の時間配分案と45枚の構成 |
 | [docs/open-questions.md](docs/open-questions.md) | ★の確認事項・素材待ち |
 | [docs/research.md](docs/research.md) | 開発履歴・一次資料の確認結果 |
 | [docs/effort.md](docs/effort.md) | WakaTime記録時間の集計（対象11名称・179時間5分） |
@@ -50,7 +50,7 @@ npm run build
 ## 作成の進め方
 
 1. 90分（質疑込み）、AIエージェント初心者向けの条件で構成を整理する。
-2. 41枚の雛形の★項目を確認する。氏名・自己紹介は講師提供原稿を反映済み。
+2. 45枚の雛形の★項目を確認する。氏名・自己紹介は講師提供原稿を反映済み。
 3. 写真・設定画面・実機ログなど、紹介する具体例を追加する。
 4. 本編75分＋質疑15分（休憩なし）でリハーサルし、内容・出典・所要時間を確認して配布版を作る。
 

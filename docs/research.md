@@ -576,3 +576,13 @@ setup-guideの環境表はe2 studio 2025-12／FSP 6.3.0／LLVM 21.1.1。これ�
 - ローカル文書リンクの参照先と `git diff --check` を確認。素材ファイル自体は変更していない。
 
 Issue #13の技術的な確認・原稿反映は上記の範囲で実施済み。対応コミットまたはPRのIssueへの記録は、コミット・公開後に行う。全ページの最終目視確認、撮影・リハーサル・Release作成はIssue #14の範囲。
+
+## R16：システム構成等の4ページ追加（Issue #20）
+
+確認日：2026-12-12。講師指定の紹介PDF p2〜5を、S09直後のS09a〜S09dとして追加。
+
+- 出典：[MimamoriSense-TRON2026.pdf](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/presentation/MimamoriSense-TRON2026.pdf)。参照コミットは `2ed736657c396a204c8e81cbb5e3ada080f51ac1`。取得PDFのGit blob SHAは `ffa34991e3e75b7ccf975ad27a1c6db1d08bd516` でリポジトリの記録と一致。
+- 内容：全体構成、画像処理の流れ、転倒判定の状態遷移、実機画面。元ページの画像を抽出して全体を保持し、内容を改変せず掲載。保存先・抽出方法・写真の扱いは `assets/README.md`。
+- 原稿とPDFは45枚。追加4枚はPDFの10〜13ページ。既存の管理IDは維持し、構成表とREADMEの枚数を更新。
+- 検証：HTML生成成功。PDF生成はサンドボックス内でブラウザを起動できず、許可済みの `npm run build:pdf` をサンドボックス外で再実行して成功。追加4ページと前後の9・14ページをPNG化し、図・日本語・写真・出典・ページ番号の表示と挿入順を目視確認。
+- 章別時間は据え置き。4枚追加後の所要時間と全編の配布前確認はIssue #14で扱う。

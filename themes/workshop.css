@@ -125,3 +125,16 @@ section.settings-surprises > p:last-of-type { font-size: 18px; }
 /* 参考文献の版と素材の出典をPDFにも残す。 */
 section.reference-sources { font-size: 26px; }
 section.reference-sources > p:last-of-type { font-size: 20px; }
+
+/* 指定PDFのページ全体を保ち、講座の出典・ページ番号を下端に分離する。 */
+section.source-page { padding: 0; }
+section.source-page > p { margin: 0; }
+section.source-page > p > img {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 1200px;
+  height: 675px;
+  object-fit: contain;
+}
+section.source-page footer { left: 40px; bottom: 14px; font-size: 14px; }
