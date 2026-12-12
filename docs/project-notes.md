@@ -21,7 +21,7 @@
 - CPU0ではμT-Kernel 3.0 BSP2を使用する。
 - AIによる人物検出と、検出結果に基づく転倒判定は別の処理である。
 
-READMEに記載された最終提出タグは `tron-programming-contest-2026`、コミットは `c9922cf20d52afd16b2b3a1357d0d0a81f321994`。タグと実装の照合は今後行う。
+READMEに記載された最終提出タグは `tron-programming-contest-2026`、コミットは `c9922cf20d52afd16b2b3a1357d0d0a81f321994`。2026-12-12にGitHubのタグ参照と実装を照合し、CPU0でμT-Kernelによる表示・AI推論等、CPU1でFreeRTOSによるLED点滅を確認した（Issue #11、[research.md R14](research.md#r14os移植と別コア配置の振り返りq12issue-11)）。
 
 ## 今後確認する資料
 

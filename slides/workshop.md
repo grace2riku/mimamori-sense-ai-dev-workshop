@@ -461,18 +461,26 @@ PRには立位・転倒姿勢での人物検出を報告。転倒判定全体の
 
 ---
 
+<!-- _class: os-migration -->
+
 ## OS移植の進め方と振り返り
 
-FreeRTOSのサンプルで周辺機能を確認<br>→ μT-Kernel 3.0へ移植
+FreeRTOSで周辺機能を確認後、**CPU0をμT-Kernel 3.0へ段階移行**
 
-**振り返り：コアごとに役割を分けられたのでは？**
+- 6月：起動、NT-Shell、カメラ、LCD/LVGL、AI推論の順に移行
+- 8月：描画用メモリ管理を移し、CPU0のFreeRTOS依存を撤去
 
-- CPU1：FreeRTOS + LVGLで表示制御
-- CPU0：μT-Kernel + AI推論
+| コア | 提出版（実装を確認） | 講師の別案（未実装・未検証） |
+| --- | --- | --- |
+| CPU0 | μT-Kernel：表示・AI推論など | μT-Kernel：AI推論 |
+| CPU1 | FreeRTOS：LED点滅 | FreeRTOS + LVGL：表示 |
 
-※ 別構成の案は未実装・未検証。効果は未確認。
+振り返り：「表示をCPU1のFreeRTOSに任せられたのでは？」<br>
+CPU間通信・共有資源・応募条件への適合は未検証。工数・性能への効果も未確認。
 
-<!-- S29｜講師談。「車輪の再開発だったと感じた」という反省を説明。提出版がこのコア分担だったとは言わない。CPU間通信や資源所有、応募条件の検証が必要。Q12。 -->
+出典：[移行手順書](https://github.com/grace2riku/mimamori-sense/blob/d0890099178db9bec0682b10f509870d20cfa873/doc/migration/mtk3-migration-guide.md) ／ [提出版 c9922cf](https://github.com/grace2riku/mimamori-sense/tree/c9922cf20d52afd16b2b3a1357d0d0a81f321994)
+
+<!-- S29｜Issue #11 / research.md R14。FreeRTOSで周辺機能を確認してから移す方針と「車輪の再開発だったと感じた」は2026-12-07の講師談。履歴では6/10手順書、6/11 BSP2組込み、6/12起動・NT-Shell・カメラ・LVGL・AI推論を確認。移行対象はCPU0のみ。6月はFreeRTOSのFSP設定を残してμT-Kernelを起動し、LVGLのOS依存部分や同期を置換。Dave2Dのヒープ依存は8/13の232fac9、不要コード撤去は8/14のd089009で対応。FSPのNo RTOS設定はμT-Kernelを使わないという意味ではない。提出タグはc9922cfを指し、CPU0のusermain.cで表示・推論・カメラ・NT-Shell・音声・警報等のタスク生成、CPU1のmain.cとblinky_thread_entry.cでFreeRTOSのLED点滅を確認。表は主要な役割の比較で、別案の全機能配置を定義しない。「表示をCPU1のFreeRTOSに任せられたのでは？」は講師の振り返りの要約で、CPU1でLVGLが動いていたという意味ではない。CPU間の画像・推論結果転送、共有メモリの同期とキャッシュ整合、描画周辺回路・割り込みの所有、CPU1の処理能力、混在OS構成の応募条件への適合は未検証。公式応募案内は指定μT-Kernelの使用を要求しているが、この別案の適合判定にはしない。推奨設計や工数削減・高速化の実績として説明しない。 -->
 
 ---
 

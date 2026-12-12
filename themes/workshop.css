@@ -108,3 +108,10 @@ section.white-screen { font-size: 25px; }
 section.white-screen table { width: 100%; }
 section.white-screen th, section.white-screen td { padding: 7px 12px; }
 section.white-screen > p { margin: 12px 0; }
+
+/* OS移植の実装と未検証の別案を同じ表で比較する。 */
+section.os-migration { font-size: 25px; }
+section.os-migration table { width: 100%; font-size: 24px; }
+section.os-migration th, section.os-migration td { padding: 8px 12px; }
+section.os-migration > p { margin: 12px 0; }
+section.os-migration > p:last-of-type { font-size: 19px; }

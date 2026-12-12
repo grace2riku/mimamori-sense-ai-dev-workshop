@@ -437,3 +437,51 @@ S27の表は引数を省いた操作の要約であり、コピーして通し�
 - S26〜S28（PDFの27〜29ページ）をPNG化して文字・図・出典・余白を目視確認。はみ出し・画像抜けなし。
 - SVGのXML構文、原稿内のローカル画像参照、`git diff --check` を確認。
 - Issue #8の資料反映を準備済み。対応コミットまたはPRのIssueへの紐づけはコミット・プッシュ後に行う。全編の配布前確認・リハーサルはIssue #14で継続する。
+
+## R14：OS移植と別コア配置の振り返り（Q12・Issue #11）
+
+確認日：2026-12-12。対象はS29。元プロジェクトの移行手順書・差分・提出タグの実装を照合した。実機の再測定は行っていない。
+
+### 講師談と履歴の対応
+
+2026-12-07の講師談（brief.md「OS移植」）は「FreeRTOSでハードウェア制御を確認してからTRON系RTOSへ移す方針」「車輪の再開発だったと感じた」。前者に対応する段階移行は履歴で確認できる。後者は本人の振り返りであり、移植が不要だったことや別案の優位性を実証するものではない。
+
+| 時期（2026年） | 記録で確認した工程・範囲 | 元プロジェクトの参照 |
+| --- | --- | --- |
+| 移行前 | FreeRTOS上でカメラ・LVGL・AI推論等の機能を実装。移行手順書§3が依存箇所を棚卸し | カメラ `b521257`、AI推論 `462f16a`、LVGL更新 `6308de2`。サンプルの版はR11 |
+| 6/10〜6/11 | CPU0を対象に移行手順書を作成し、μT-Kernel 3.0 BSP2を組み込んでビルドを確立 | `27eac53`（元#151）、`3218e1b`・`336179c`（元#152） |
+| 6/12 | 起動、NT-Shell、カメラの順に移行 | `e4e980e`・`85bf3da`（元#153）、`c99b0e4`（元#154）、`eee6093`（元#155） |
+| 6/12 | LVGLのOS依存部分の方針を決め、LCD/LVGLを移行。その後AI推論タスクとイベント同期を移行 | `104f608`（元#159）、`047c214`（元#156）、`349558f`（元#157） |
+| 6〜7月 | 統合確認の手順と結果を整理。測定済み・未測定の項目が混在 | `45c8e33`以降のR-008記録。全項目完了とは説明しない |
+| 8/13〜8/14 | Dave2Dのメモリ確保をμT-Kernelへ移し、CPU0の不要なFreeRTOSコード・設定を撤去 | `232fac9`、`d089009`（元#186、PR #197・#198）。CPU1は対象外 |
+
+主要な固定参照：
+
+- [移行手順書（d089009）](https://github.com/grace2riku/mimamori-sense/blob/d0890099178db9bec0682b10f509870d20cfa873/doc/migration/mtk3-migration-guide.md)：§1〜3の対象と順序、§7の各機能、§9の更新履歴、§10のFreeRTOS撤去。前半には移行当初の「FreeRTOS設定を残す」方針が残っているため、§10の最終状態と時期を分けて読む。
+- [LCD/LVGL移行の差分（047c214）](https://github.com/grace2riku/mimamori-sense/commit/047c214e1bdb711591508fea33481ba299527281)：カスタムOSAL（OS依存部分）、Vsync・描画完了の同期、タッチI2C等を変更。[実機確認の追記（e737f90）](https://github.com/grace2riku/mimamori-sense/commit/e737f9057d58b7bb0dfed2a7135fb6df0caf588b)は当時のユーザー報告。
+- [AI推論移行の差分（349558f）](https://github.com/grace2riku/mimamori-sense/commit/349558fbdab780e19036e144afd3cac9371f7a26)：タスク・待ち・イベント同期を移行。転倒判定ロジックはOS API非依存で無変更と記録され、AIモデルの作り直しを意味しない。
+- [統合確認記録（c7a6faf）](https://github.com/grace2riku/mimamori-sense/blob/c7a6faf7bb4d4f8859a7ab522630d200b5d0468e/doc/migration/r008-integration-kpi.md)：冒頭で測定済み・未測定を区別。ここにある途中段階の構成説明を最終提出版へそのまま当てはめない。
+- [Dave2Dヒープ移行（232fac9）](https://github.com/grace2riku/mimamori-sense/commit/232fac91eede52b6ef61f800a31ae6c6b3bd7b9c)、[CPU0のFreeRTOS撤去（d089009）](https://github.com/grace2riku/mimamori-sense/commit/d0890099178db9bec0682b10f509870d20cfa873)：OS起動の移行と依存コードの撤去は別工程。6月にFreeRTOS依存をすべて解消したとは説明しない。FSP設定の「No RTOS」は生成側の設定で、実行OSがμT-Kernelであることと矛盾しない。
+
+### 提出版の構成
+
+GitHub APIで `refs/tags/tron-programming-contest-2026` を確認。注釈付きタグオブジェクト `786e67630e62ff1b0904a724d2ef9fda519b20fe` が指すコミットは `c9922cf20d52afd16b2b3a1357d0d0a81f321994`。以下はすべてこのコミットの実装を読んだ結果である。
+
+| コア | 実装で確認した内容 | 固定参照 |
+| --- | --- | --- |
+| CPU0 | μT-Kernel起動後、LED、NT-Shell、カメラ、LVGL、AI推論、音声、警報の各タスクを生成・起動。CPU1もここから起動する | [hal_warmstart.c](https://github.com/grace2riku/mimamori-sense/blob/c9922cf20d52afd16b2b3a1357d0d0a81f321994/e2studio_CPU0/src/hal_warmstart.c#L173)、[usermain.c](https://github.com/grace2riku/mimamori-sense/blob/c9922cf20d52afd16b2b3a1357d0d0a81f321994/e2studio_CPU0/src/usermain.c#L413) |
+| CPU0のLVGL | `LV_USE_OS` は `LV_OS_CUSTOM`。μT-Kernel用のOS依存部分を使用 | [lv_conf_user.h](https://github.com/grace2riku/mimamori-sense/blob/c9922cf20d52afd16b2b3a1357d0d0a81f321994/e2studio_CPU0/src/lv_conf_user.h#L79) |
+| CPU1 | `main()` がblinkyスレッドを生成しFreeRTOSスケジューラを起動。処理本体はLED点滅。表示・AI推論をCPU1へ配置した構成ではない | [main.c](https://github.com/grace2riku/mimamori-sense/blob/c9922cf20d52afd16b2b3a1357d0d0a81f321994/e2studio_CPU1/ra_gen/main.c#L97)、[blinky_thread_entry.c](https://github.com/grace2riku/mimamori-sense/blob/c9922cf20d52afd16b2b3a1357d0d0a81f321994/e2studio_CPU1/src/blinky_thread_entry.c) |
+
+### 別コア配置案の扱い
+
+講師の代替案は「CPU0：μT-Kernel・AI推論、CPU1：FreeRTOS・LVGL表示」。未実装・未検証の振り返りとして掲載する。CPU1で表示が動作していた、移植を省けた、性能が改善した、という確認済みの事実にはしない。カメラ・タッチ・警報などを含めた全機能の配置は未設計である。
+
+検討する場合に必要な論点（いずれも別案では未検証）：
+
+- **CPU間通信**：画像・推論結果・表示要求の受け渡し、転送量と遅延、起動順序と異常時の扱い。
+- **共有資源**：フレームバッファ等の所有と同期、キャッシュ整合、LCD・描画・カメラ等の周辺回路や割り込みをどちらのコアが扱うか。CPU1から必要な資源を利用できるかも含めて確認する。
+- **処理能力と工数**：CPU1での描画速度・メモリ使用量、OS移植を減らせる範囲とCPU間連携の追加作業。比較測定・工数評価はない。
+- **応募条件**：[公式応募案内](https://www.tron.org/ja/programming_contest-2026/apply/)の「μT-Kernel 3.0の入手と技術情報」では、トロンフォーラム提供のμT-KernelをボードのOSとして使うことを要求している（2026-12-12確認）。この記述だけで、別案の混在OS構成が条件を満たすとは判定しない。別案に対する主催者確認も未実施。
+
+Issue #11では別案の実装・性能検証を完了条件としない。S29・構成表・Q12・初期調査メモへ反映し、対応コミットまたはPRのIssueへの紐づけはコミット・プッシュ後に行う。全編の配布前確認・リハーサルはIssue #14で継続する。
