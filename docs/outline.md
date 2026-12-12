@@ -57,7 +57,7 @@ PDFは2026-12-14にGitHub Releasesで公開することを目標とする。
 | 15 | 開発の流れの全体像 | AI実装→人の実機確認→フィードバックの反復図 |
 | 16 | 最初に、目的と制約を伝える | Claude CodeはCLAUDE.md、CodexはAGENTS.md。プロジェクト直下に置く継続的な指示の役割と、目的・制約の詳細を記すdoc/product-requirements.mdへの参照 |
 | 17 | タスクをGitHub Issueに分ける | 元Issue #203のタッチ不応答を、症状・調査材料・完了条件で整理 |
-| 18 | 作業手順をスキルにまとめる | ブランチ、PR、マージなどを定型化 |
+| 18 | 作業手順をスキルにまとめる | 実装・レビューの手順3件を紹介（Claude Code用コマンド2件、Codex用スキル1件） |
 | 19 | サンプルプログラムから始める | LVGLの版と本体への取り込み、Quickstartのカメラ設定参照を区別 |
 | 19a | e2 studioからFSP設定を開く | CPU0のconfiguration.xmlからFSP Configurationへ。Stacks・Pins・Clocksを紹介してカメラI2C例につなぐ |
 | 20 | 手順書をもとに、カメラI2Cを設定する | 講師がベースにした手順書とプロパティ画面を比較。Name・Channel・Rateの対応 |

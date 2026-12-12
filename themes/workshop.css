@@ -146,3 +146,12 @@ section.project-instructions th, section.project-instructions td { padding: 5px 
 section.project-instructions > p { margin: 10px 0; }
 section.project-instructions > ul { margin: 8px 0; }
 section.project-instructions > p:last-of-type { font-size: 18px; }
+
+/* 実プロジェクトのスキルとカスタムコマンドを用途別に示す。 */
+section.project-skills { font-size: 24px; }
+section.project-skills table { width: 100%; font-size: 23px; margin: 8px 0; }
+section.project-skills th, section.project-skills td { padding: 8px 12px; }
+section.project-skills td:first-child { width: 39%; }
+section.project-skills > p { margin: 10px 0; }
+section.project-skills > ul { margin: 8px 0; }
+section.project-skills > p:last-of-type { font-size: 18px; }

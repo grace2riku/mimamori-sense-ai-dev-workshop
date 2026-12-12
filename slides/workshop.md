@@ -295,18 +295,26 @@ AIが作業時に参照する、継続的な指示を置くMarkdownファイル�
 
 ---
 
+<!-- _class: project-skills -->
+
 ## 作業手順をスキルにまとめる
 
 **スキル = AIが繰り返す作業の手順書**
 
-Issue確認 → ブランチ作成 → 実装・確認 → PR
+この開発で用意した手順（Claude Code用カスタムコマンドを含む）
 
-レビュー対応 → マージ → mainへ戻る
+| 名前・対象 | 何をするための手順書か |
+| --- | --- |
+| `implement-issue`／Claude Code | Issue確認・ブランチ作成から、設計承認・実装・実機確認を経てPRを作成 |
+| `pr-review`／Claude Code | PR差分を確認し、品質・テスト・組込みの観点でレビュー結果を投稿 |
+| `implement-issue`／Codex | Claude Code用の実装手順を移行。設計承認・実装・検証・実機確認を経てPRを作成 |
 
 - 毎回の依頼で説明し直す内容を減らす
 - 後から分かった注意点を、手順へ追加する
 
-<!-- S18｜講師が説明した運用。スキルだけで無条件にマージさせる意味ではない。9/25のCodex用implement-issueには設計承認・実機確認も定義されている。出典: docs/research.md R04。 -->
+出典：[実装手順（Claude Code）](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/.claude/commands/implement-issue.md)・[レビュー手順](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/.claude/commands/pr-review.md)・[実装スキル（Codex）](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/.agents/skills/implement-issue/SKILL.md)（参照版：2ed7366）
+
+<!-- S18｜Issue #22。公開リポジトリの参照版2ed736657c396a204c8e81cbb5e3ada080f51ac1で確認した3ファイルの一覧。SKILL.md形式はCodex用1件、Claude Code用2件は.claude/commandsのカスタムコマンドであり、形式を同一視しない。同名implement-issueを2種類の別用途とは数えない。9/25のCodexへの移行はresearch.md R04。表は手順書に定義された内容であり、実行回数・効果・全工程の遵守実績を示さない。元の「レビュー対応→マージ→mainへ戻る」は講師が説明した運用で、この3ファイルにその全工程が定義されているわけではないため表に置換。詳細・出典はresearch.md R18。 -->
 
 ---
 
