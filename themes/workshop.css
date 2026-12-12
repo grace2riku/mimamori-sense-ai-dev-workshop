@@ -121,3 +121,7 @@ section.settings-surprises { font-size: 24px; }
 section.settings-surprises li { margin: 12px 0; }
 section.settings-surprises code { font-size: 20px; }
 section.settings-surprises > p:last-of-type { font-size: 18px; }
+
+/* 参考文献の版と素材の出典をPDFにも残す。 */
+section.reference-sources { font-size: 26px; }
+section.reference-sources > p:last-of-type { font-size: 20px; }

@@ -1,5 +1,7 @@
 # 講座の根拠・調査メモ
 
+出典・参照版の横断確認：2026-12-12、R15参照。
+
 確認日: 2026-12-07。公開一次資料とGitHub履歴を参照。講師の経験と記録上の事実を分ける。
 ★の状態は[open-questions.md](open-questions.md)を参照。
 
@@ -8,9 +10,9 @@
 - [TRONプログラミングコンテスト2026応募案内](https://www.tron.org/ja/programming_contest-2026/apply/): テーマ「TRON×AI」、RTOSアプリケーションの学生・一般部門を確認。講師が一般部門に応募したことは講師申告
 - [EK-RA8P1製品ページ](https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1): Cortex-M85/M33、カメラ・表示・音声などの周辺機能、FSP/e2 studioを使う開発環境を確認。Design Packageにはログインしてダウンロードする表示あり
 - [RA8P1製品ページ](https://www.renesas.com/en/products/ra8p1): Ethos-U55 NPU搭載を確認
-- [対象README](https://github.com/grace2riku/mimamori-sense/blob/main/README.md): 最終実装はAIによる人物検出と、検出枠・連続フレームによる転倒判定を分けている。取得時のblob SHAは`7afa33227a1da3048ed21fd836ea5a6b4fc82a48`
-- [セットアップ手順書](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/setup-guide.md): CPU0/CPU1・e2 studio内のプロジェクト名と提出版の構成を確認
-- [操作マニュアル](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/operation-manual.md)、[動作評価手順書](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/evaluation-guide.md): 既存READMEからの参照先。講座の写真・実演例を選ぶ段階で詳しく照合する
+- [対象README](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md): 最終実装はAIによる人物検出と、検出枠・連続フレームによる転倒判定を分けている。取得時のblob SHAは`7afa33227a1da3048ed21fd836ea5a6b4fc82a48`
+- [セットアップ手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/setup-guide.md): CPU0/CPU1・e2 studio内のプロジェクト名と提出版の構成を確認
+- [操作マニュアル](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/operation-manual.md)、[動作評価手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/evaluation-guide.md): 2026-12-12に講座の採用内容と照合済み（R15）。操作仕様・評価の期待結果を、今回実施した評価結果とはしない
 
 公式ページのキット構成には拡張ボードの種類で記載が揺れる箇所があるため、講座の実機構成は対象プロジェクトの手順書・写真を優先する。マニュアルの版・参照箇所・実ページ数の追補はR11を参照。
 
@@ -517,3 +519,60 @@ GitHub APIで `refs/tags/tron-programming-contest-2026` を確認。注釈付き
 - **応募条件**：[公式応募案内](https://www.tron.org/ja/programming_contest-2026/apply/)の「μT-Kernel 3.0の入手と技術情報」では、トロンフォーラム提供のμT-KernelをボードのOSとして使うことを要求している（2026-12-12確認）。この記述だけで、別案の混在OS構成が条件を満たすとは判定しない。別案に対する主催者確認も未実施。
 
 Issue #11では別案の実装・性能検証を完了条件としない。S29・構成表・Q12・初期調査メモへ反映し、対応コミットまたはPRのIssueへの紐づけはコミット・プッシュ後に行う。全編の配布前確認・リハーサルはIssue #14で継続する。
+
+
+## R15：出典・参照版と素材の公開範囲（Issue #13）
+
+確認日：2026-12-12。対象は現時点の全41枚、原稿の発表者メモ、README、docs内Markdown、assets/README.md。新規デモ動画とその静止画はIssue #14で追加時に確認する。
+
+### 提出タグ・文書版・ファイルの識別
+
+GitHubのタグ参照と注釈付きタグのオブジェクトを取得し、次の対応を確認した。
+
+- タグ名：`tron-programming-contest-2026`
+- タグオブジェクトSHA：`786e67630e62ff1b0904a724d2ef9fda519b20fe`（type: tag）
+- 指しているコミット：`c9922cf20d52afd16b2b3a1357d0d0a81f321994`（type: commit）
+- 公開参照：[提出版のツリー](https://github.com/grace2riku/mimamori-sense/tree/c9922cf20d52afd16b2b3a1357d0d0a81f321994)。タグ名だけでなくコミットを固定する。
+
+以下の4文書は、既存素材の取得版でもある `2ed736657c396a204c8e81cbb5e3ada080f51ac1` で本文を取得・照合した。この文書版を提出ファームウェアの版や撮影時の版に読み替えない。READMEのblob SHAは初期調査時に記録した値と一致した。
+
+| 文書 | Git blob SHA | 確認箇所 | 採用する説明と限界 |
+| --- | --- | --- | --- |
+| [README.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md) | `7afa33227a1da3048ed21fd836ea5a6b4fc82a48` | 主な機能・ソース構成・提出タグ | S08・S09・S29・S30。人物検出と転倒判定を分け、写真の撮影時ファームウェアを文書参照版と区別 |
+| [setup-guide.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/setup-guide.md) | `5dd8658031870e3c1dd477ad612d7e9fcb038df6` | §2–7：機材・接続・環境・プロジェクト | S08・S19a、effort.mdのプロジェクト名対応。§6はクリーン環境での確認を要する手順案であり、今回の再ビルド成功を主張しない |
+| [operation-manual.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/operation-manual.md) | `7ad8574e6d9d312b610127f7b228b652338ae030` | §3–7・付録：起動・表示・警報・時刻設定 | S09・S30とIssue #14のデモ方針。約5秒は初回描画後の遷移で、電源ONからの起動時間ではない。転倒表示だけで発音成功としない |
+| [evaluation-guide.md](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/evaluation-guide.md) | `035157cef9a36a352a520efee7a0d03d756fbd88` | §1・3–9：期待結果・再現条件・制約 | S09の動作紹介の参照先。評価手順と実施済み結果を区別。着座・1m以内は記録された再現条件で、検出距離の上限や事故識別の精度ではない |
+
+setup-guideの環境表はe2 studio 2025-12／FSP 6.3.0／LLVM 21.1.1。これを開発期間全体で不変だった環境や、講師提供画面の撮影時環境とはしない。元文書に残る機材区分・クリーン環境確認などの未完了記載も、今回実施済みにはしない。
+
+### リンクと版の扱い
+
+- S39、R01、project-notes、effortの元プロジェクト文書リンクを上記コミットに固定。S39には文書版と提出ファームウェアの版を併記。
+- S40等の開発経緯は各作業当時のコミットを維持。例：設計対策の導入版6d763f3とレビュー後1722e2d、6月のモデル反映3afdb02と8月のColab CLI導入を一つの版へ揃えない。
+- リポジトリトップやRelease一覧は案内先として維持。Issue・PR・コメントは経緯の参照先であり編集可能。固定コミット、確認日、照合した内容を本調査記録に残す。
+- 公式製品ページ・コンテスト案内・マニュアルURLは可変。2026-12-12に再取得し、マニュアルの文書番号・版はR05・R11の記録と対応させた。EK-RA8P1 UMはR20UT5309EG0104 Rev.1.04。回路図やマニュアルのPDF・ページ画像は教材へ追加していない。
+
+### 参照切れの点検
+
+文書リンクの固定後に外部URLを抽出し、GitHubはコネクタで本文・対象リソースを取得した。到達確認と、全ソースの意味・実機動作の再検証は区別する。
+
+- GitHubの一意な参照先72件（フラグメントを除いたURL）は取得成功。コメント参照11件は個別IDでも取得成功。
+- 行番号リンク6件は参照ファイルの範囲内にあることを確認。setup-guideの見出しリンクは対象の「6. プロジェクトの読み込みとビルド」と照合。
+- GitHub以外の8 URLも確認。Renesasの製品2ページ・マニュアル2点・ISL78010データシート、TRON応募案内、日本銀行の月次為替表は本文を取得。Marpitの記法ページは応答したが、取得ツールでは本文を抽出できなかった（資料制作手順の参考先）。日本銀行のURLは初回取得でエラーとなったが、検索結果から再取得できた。金額・換算条件を変更する作業ではない。
+- 原稿の画像参照12件はすべて実在し、assets内の画像・図12ファイルを網羅。元プロジェクトから複製した写真3点と起動画面デザイン1点は、再計算したGit blob SHAがassets/README.mdの取得時記録と一致。
+- 原稿・docsに元プロジェクトの `blob/main` 参照は残っていない。提供済み手順書画像内のmain表示は原画像の記録として保持し、リンクの固定と画像撮影時の版確定を混同しない。
+
+### 素材の出典・公開範囲
+
+全12ファイルと原稿内のログの扱いをassets/README.mdに整理した。写真4点の掲載了承、講座掲載用に提供された画面6点、講座用説明図2点、公開Issueからの短いログ抜粋を区別する。各画像の原データを今回変更していない。S39に写真・設定画面・説明図のクレジットを追加し、既存のS20・S24・S28等の個別出典も保持する。
+
+撮影日・撮影時環境など確認できない項目は未確認のまま記載する。講師の評価、手順書の期待結果、公開記録上の事実を混同せず、一般的な正確性・性能・信頼性を保証する表現へ広げない。
+
+### 生成物の確認と完了条件
+
+- HTML・PDFの生成成功。PDFは41ページで、原稿の構成を維持。
+- S39（PDF40ページ目）の6リンクをPDF注釈から読み出し、READMEと3手順書が固定コミットのURLになっていることを確認。
+- S39を画像として確認し、参考資料6件・版情報・クレジットが表示範囲に収まることを確認。
+- ローカル文書リンクの参照先と `git diff --check` を確認。素材ファイル自体は変更していない。
+
+Issue #13の技術的な確認・原稿反映は上記の範囲で実施済み。対応コミットまたはPRのIssueへの記録は、コミット・公開後に行う。全ページの最終目視確認、撮影・リハーサル・Release作成はIssue #14の範囲。

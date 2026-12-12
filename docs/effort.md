@@ -25,7 +25,7 @@ MimamoriSenseの4名称170時間1分と、関連7名称9時間4分を合算し�
 対象リポジトリのsetup-guideに、e2 studio内のプロジェクト名として
 `mimamori_sense`、`mimamori_sense_CPU0`、`mimamori_sense_CPU1`が記載されているため、
 リポジトリ名の`mimamori-sense`と合わせて集計した。
-[対応関係の根拠](https://github.com/grace2riku/mimamori-sense/blob/main/doc/submission/setup-guide.md#6-プロジェクトの読み込みとビルド)
+[対応関係の根拠](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/setup-guide.md#6-プロジェクトの読み込みとビルド)
 
 ## 対象期間と集計方法
 
