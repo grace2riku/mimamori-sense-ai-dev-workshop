@@ -741,16 +741,3 @@ AIに説明してもらった当時の記録は見つかっていない。
 写真・設定画面：講師提供／MimamoriSense。説明図：本講座用に作成。
 
 <!-- S39｜Issue #13。2026-12-12にREADME・setup-guide・operation-manual・evaluation-guideを2ed736657c396a204c8e81cbb5e3ada080f51ac1で照合しリンクを固定。文書の取得版を提出版や撮影時ファームウェアと混同しない。提出タグtron-programming-contest-2026は注釈付きタグオブジェクト786e67630e62ff1b0904a724d2ef9fda519b20feを経由してc9922cf20d52afd16b2b3a1357d0d0a81f321994を指す。公式サイトは可変URLのため確認日を記録。素材ごとの出典・公開範囲はassets/README.md、文書の照合範囲はresearch.md R15。本編では読み上げず参照用とする。 -->
-
----
-
-## 参考資料：開発履歴
-
-- [Issue #179：Colab CLI環境](https://github.com/grace2riku/mimamori-sense/issues/179)
-- [設計対策：6d763f3](https://github.com/grace2riku/mimamori-sense/commit/6d763f303ce7c68ec523d29f897d631c4d5d4c3a)
-- [Codex用手順への移行：2cc7f14](https://github.com/grace2riku/mimamori-sense/commit/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133)
-- [Issue #230：白画面の調査](https://github.com/grace2riku/mimamori-sense/issues/230) ／ [後続調査 #232](https://github.com/grace2riku/mimamori-sense/issues/232)
-- 講座リポジトリ：`docs/research.md` に根拠を整理
-- 記録時間の集計条件：`docs/effort.md`
-
-<!-- S40｜Issue #13、リンク確認日2026-12-12。設計対策6d763f3は導入時のコミット。レビュー後の最終版1722e2dとPR #207はS32・research.md R03に記録。Issueは開発経緯の参照先で、本文・コメントは後から更新され得る。WakaTimeメールの原文や個別リンクは公開資料へ含めない。 -->
