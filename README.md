@@ -18,7 +18,7 @@ Renesas社製評価ボードで「家庭内見守り端末」をテーマに、A
 - 開催日: 2026年12月15日
 - 時間: 本編75分（事前撮影したデモ動画を含む）＋質疑15分、休憩なし
 - PDF公開目標: 2026年12月14日、[GitHub Releases](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/releases)
-- デモ動画: 起動からメイン画面、転倒検出時の画面、時刻設定・確定の3本を撮影予定
+- デモ動画: [起動・転倒検出の動画をYouTubeへ投稿済み](https://youtube.com/shorts/BolcgQrADgg)（22秒との講師報告、提供MOVは21秒）。2026-12-13に原本映像を確認。時刻設定の素材と発表用PCでの再生確認は準備中（[計画・進捗](docs/outline.md#デモ動画の計画issue-14)）
 
 ## 資料構成
 

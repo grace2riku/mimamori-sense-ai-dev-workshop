@@ -132,7 +132,7 @@ footer: MimamoriSense / 講座資料・作成中
 
 [対象プロジェクト](https://github.com/grace2riku/mimamori-sense)
 
-<!-- S09｜Q08・Issue #5。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md （blob 7afa33227a1da3048ed21fd836ea5a6b4fc82a48）および同コミットのdoc/submission/images/normal.jpeg。写真は無加工で使用（表示サイズのみ調整）。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。写真は通常画面の表示例であり、転倒時の発音成功や精度・信頼性の保証ではない。日時・FPS等は撮影時の表示例で、性能の代表値とはしない。完成品の説明を先に行い、内部実装は後半へ。ここで事前撮影した起動・転倒検出・時刻設定の3本を再生する案。動画撮影はこれから。再生計2分30秒、切替・説明込み約4分が編集上の目安。今回の写真は新規デモ動画からの切り出しではなく、動画の代替静止画の完成とはしない（Issue #14）。 -->
+<!-- S09｜Q08・Issue #5。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md （blob 7afa33227a1da3048ed21fd836ea5a6b4fc82a48）および同コミットのdoc/submission/images/normal.jpeg。写真は無加工で使用（表示サイズのみ調整）。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。写真は通常画面の表示例であり、転倒時の発音成功や精度・信頼性の保証ではない。日時・FPS等は撮影時の表示例で、性能の代表値とはしない。完成品の説明を先に行い、内部実装は後半へ。ここで事前撮影したデモ動画を再生する案。2026-12-13に提供MOVの映像を確認。起動画面→人物検出→赤い転倒検出表示→通常表示を1本で紹介できる。YouTube投稿先：https://youtube.com/shorts/BolcgQrADgg 。22秒との講師報告に対し、提供MOVのメタデータは21秒。確認したフレームに時刻設定操作はなく、音声は未聴取。電源操作そのものは未確認で、動画内の時刻を起動時間・検出遅延の測定値にしない。再生計2分30秒、切替・説明込み約4分は当初の編集案。時刻設定の素材とリハーサルで調整する。出典・観察時刻・確認範囲はassets/README.md。今回の写真は新規デモ動画からの切り出しではなく、動画の代替静止画の完成とはしない（Issue #14）。 -->
 
 ---
 
