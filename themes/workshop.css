@@ -161,3 +161,26 @@ section.ntshell-help { font-size: 24px; padding: 38px 64px; }
 section.ntshell-help pre { font-size: 17px; line-height: 1.15; margin: 8px 0; }
 section.ntshell-help > p { margin: 8px 0; }
 section.ntshell-help > p:last-of-type { font-size: 18px; }
+
+/* 原本フレームを保持し、4場面のLCD付近を同じ範囲で拡大表示する。 */
+section.demo-stills { font-size: 25px; }
+section.demo-stills > p { margin: 12px 0; }
+section.demo-stills table { display: table; width: 100%; table-layout: fixed; margin: 16px 0; }
+section.demo-stills th { font-size: 23px; padding: 8px 6px; text-align: center; }
+section.demo-stills td { padding: 8px 6px; text-align: center; font-size: 20px; }
+section.demo-stills tbody tr:first-child td {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  padding: 0;
+  background: #f5f7f9;
+}
+section.demo-stills td img {
+  position: absolute;
+  width: 326px;
+  max-width: none;
+  max-height: none;
+  left: 0;
+  top: -258px;
+}
+section.demo-stills > p:last-of-type { font-size: 18px; color: #627286; }
