@@ -766,3 +766,13 @@ Claude（claude.ai）とChatGPTは対話サービス、Claude CodeとCodexは開
 - [ルネサスの発売発表（2025-07-01）](https://www.renesas.com/ja/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration)によると、RA8P1は2025年7月に発売・量産開始。評価ボードの入手日や開発開始日とは区別する。Ethos-U55はニューラルネットワークの演算をCPUから引き受ける専用回路。Cortex-M33はオプションのため、2コアの説明は今回の搭載品に限る。
 - [EK-RA8P1の製品情報](https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1)の搭載品 R7KA8P1KFLCAC は、Cortex-M85（最大1 GHz）とCortex-M33（最大250 MHz）、内蔵MRAM 1 MB、SRAM 2 MBを備える。周波数はメーカー仕様。実機の動作周波数や推論の高速化率の実測値は掲載しない。
 - 同ページで、ボード側の外部SDRAM 64 MB、カメラ・表示用コネクタ、スピーカー出力付き音声コーデックを確認。実機の接続はR01の[セットアップ手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/setup-guide.md)とR09の写真を参照。音声出力は[元PR #201](https://github.com/grace2riku/mimamori-sense/pull/201)、コア別の実装はR14を参照。
+
+## R23：サブエージェントの定義と実装の委任（S18a〜S18c・[Issue #30](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/30)）
+
+2026-12-15確認。R18の手順一覧を補うため、開発期間内の[2026-09-25のスキル移行時点](https://github.com/grace2riku/mimamori-sense/commit/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133)に固定して確認した。
+
+- [Claude Code用の定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/agents)は `.claude/agents/<名前>.md`、[Codex用の定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.codex/agents)は `.codex/agents/<名前>.toml`。両ディレクトリのファイル名と各定義の description を照合。共通の13種類をS18bに7件、S18cに6件掲載した。
+- [Claude Codeのカスタムコマンド](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/commands/implement-issue.md)の§3はIssueの内容から担当を選ぶ。タイトルが R- で始まる移植を優先する。12種類を明記し、F-003-1〜4は ai-model-research に割り当てる。[ai-model-optimize の定義](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/agents/ai-model-optimize.md)はあるが、§3で個別には指定していない。
+- [Codexのスキル](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.agents/skills/implement-issue/SKILL.md)の§3は13種類を明記し、F-003-3a〜3dを [ai-model-optimize](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.codex/agents/ai-model-optimize.toml) に割り当てる。独立した作業を並行でき、対応する担当が利用可能なら委任する。利用不可または分割の利点がなければ親が同じ専門指示に従って実装する。
+- S18aの警報音は両手順の§2.5〜5と [audio-output](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.codex/agents/audio-output.toml) を基にした説明用の例。設計承認後に実装を委任し、親がコードをたどって結果を検証し、問題を修正してから人に実機確認を依頼する。CodexでのPR作成は依頼範囲に含まれる場合に限る。
+- 確認範囲は定義と手順。全種類の使用有無、起動回数、並列実行の実績は未確認。

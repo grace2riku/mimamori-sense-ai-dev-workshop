@@ -395,6 +395,75 @@ AIが作業時に参照する、継続的な指示を置くMarkdownファイル�
 
 ---
 
+<!-- _class: project-skills subagents -->
+
+## サブエージェントに実装を任せる
+
+**`implement-issue` は全体の手順。サブエージェントは分野ごとの専門担当。**
+
+警報音の実装例では、Issue全体を進めるAIを「親エージェント」と呼びます。
+
+| 担当 | 作業の流れ（説明用の例） |
+| --- | --- |
+| 1. 親エージェントと人 | 親がIssueを読み、警報を鳴らす条件を設計し、人が承認する |
+| 2. 音声担当 `audio-output` | 親から依頼を受け、警報音の生成と再生を実装する |
+| 3. 親エージェント | 再生処理までコードをたどり、初期化の順序やエラー処理を確認する |
+| 4. 人と親エージェント | 人が実機で警報音を確認し、親が依頼に応じてPRを作成する |
+
+出典：[Claude Codeのカスタムコマンド](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/commands/implement-issue.md)・[Codexのスキル](https://github.com/grace2riku/mimamori-sense/blob/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.agents/skills/implement-issue/SKILL.md)（参照版：2cc7f14）
+
+<!-- S18a｜Issue #30、research.md R23。親はIssue全体を進めるAI。§2.5、§3、§3.5、§4、§5を基に、S-005の音声出力を委任できる場合を例示。実行ログの再現ではない。問題があれば親が修正してから人に提示する。CodexのPR作成は依頼範囲に含む場合。 -->
+
+---
+
+<!-- _class: project-skills subagents -->
+
+## サブエージェント一覧①　OSとハードウェア
+
+| 名前 | 担当する作業 |
+| --- | --- |
+| `rtos-migration` | FreeRTOSからμT-Kernel 3.0へ移植する |
+| `fsp-config-guide` | 人がe2 studioでFSPを設定するための手順書を作る |
+| `hw-display-pipeline` | 表示用メモリ、LCDコントローラ、描画エンジンを初期化・制御する |
+| `camera-mipi` | MIPI CSI-2でカメラ映像を受信し、VINで画像を取り込む |
+| `audio-output` | 音声デバイスを制御し、警報音を生成・再生する |
+| `ipc-multicore` | CPU1を起動し、共有メモリを使ってCPU間で通信・同期する |
+| `ntshell-debug` | NT-Shellの動作環境と実機確認用のコマンドを作る |
+
+Claude Codeの**カスタムコマンド**はIssueの内容から担当を選びます。\
+13種類の定義のうち、振り分け先に明記したのは12種類です。
+
+出典：[Claude Codeの定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/agents)・[Codexの定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.codex/agents)（参照版：2cc7f14）
+
+<!-- S18b｜Issue #30、research.md R23。各行は両ツールの定義の要約。Claude Codeは.claude/agents/配下のMarkdown。R-で始まる移植を優先。表示担当はSDRAM、GLCDC、Dave2Dを扱う。音声担当と、人が操作するための手順を書くFSP担当を対比する。 -->
+
+---
+
+<!-- _class: project-skills subagents -->
+
+## サブエージェント一覧②　画面、AI、アプリと移植
+
+| 名前 | 担当する作業 |
+| --- | --- |
+| `lvgl-ui` | LVGLを設定し、画面や操作部品を描画する |
+| `ai-model-research` | AIモデルを選び、学習データの準備や学習・変換の方針を決める |
+| `ai-model-optimize` | モデルの精度を改善し、小型化やNPU向けの変換を検証する |
+| `ai-inference-impl` | 画像の前処理、推論、YOLOの検出結果の処理を実装する |
+| `fall-detection-app` | 転倒判定とLCD表示を実装し、結合テストで目標値を確認する |
+| `port-reference` | 他の担当に当てはまらない参照コードを移植する |
+
+Codexの**スキル**は、Claude Codeの手順にない `ai-model-optimize` を含む13種類を指定します。\
+独立して並行できる作業があり、担当を利用できる場合に委任します。\
+利用できない場合や分ける利点がない場合は、親が同じ専門指示に従って実装します。
+
+**13種類は定義の数です。どれを何回使ったか、並行して使ったかは未確認です。**
+
+出典：[Claude Codeの定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.claude/agents)・[Codexの定義](https://github.com/grace2riku/mimamori-sense/tree/2cc7f14ea2b1382e53e8d74eab7fb35b34b66133/.codex/agents)（参照版：2cc7f14）
+
+<!-- S18c｜Issue #30、research.md R23。Codexは.codex/agents/配下のTOML。両ツールにai-model-optimizeの定義がある。Codexの§3ではF-003-3a〜3dをこの担当に振り分ける。Claude Codeの§3はF-003-1〜4をai-model-researchにまとめている。 -->
+
+---
+
 ## サンプルプログラムから始める
 
 **参照元を決め、必要な部分を本体へ取り込む**

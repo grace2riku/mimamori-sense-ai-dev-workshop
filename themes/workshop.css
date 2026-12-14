@@ -156,6 +156,12 @@ section.project-skills > p { margin: 10px 0; }
 section.project-skills > ul { margin: 8px 0; }
 section.project-skills > p:last-of-type { font-size: 18px; }
 
+/* S18a〜cの担当名と説明を各行に収める。 */
+section.subagents table { display: table; }
+section.subagents td:first-child { width: 30%; }
+section.subagents th, section.subagents td { padding: 3px 12px; }
+section.subagents > p { margin: 6px 0; line-height: 1.4; }
+
 /* help全文21行を1ページで表示する。 */
 section.ntshell-help { font-size: 24px; padding: 38px 64px; }
 section.ntshell-help pre { font-size: 17px; line-height: 1.15; margin: 8px 0; }
