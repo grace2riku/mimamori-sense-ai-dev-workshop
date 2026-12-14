@@ -758,3 +758,11 @@ Claude（claude.ai）とChatGPTは対話サービス、Claude CodeとCodexは開
 - R20の署名にある[Opus 4.5](https://www.anthropic.com/news/models)は年表開始前の2025-11-24に発表。4.6、4.7、4.8、5、Fable 5は期間内の発表。署名の初出と発表日は独立に扱い、Codexの使用モデルは引き続き不明とする。
 - [brief.md](brief.md)の開発・工数・費用の集計期間は2025-12-01〜2026-09-30のまま。11月と12月の発表は開発終了後の参考情報。
 - GPT-6.3 Astraは公式発表とModel Release Notesに基づき12/11を採用。申告の12/13が個別の利用可能日などを指すかは未確認。
+
+## R22：RA8P1と評価ボードの構成（S08・[Issue #28](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/28)）
+
+2026-12-15確認。起票時の8ページは、年表2枚の追加後は10ページに相当する。
+
+- [ルネサスの発売発表（2025-07-01）](https://www.renesas.com/ja/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration)によると、RA8P1は2025年7月に発売・量産開始。評価ボードの入手日や開発開始日とは区別する。Ethos-U55はニューラルネットワークの演算をCPUから引き受ける専用回路。Cortex-M33はオプションのため、2コアの説明は今回の搭載品に限る。
+- [EK-RA8P1の製品情報](https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1)の搭載品 R7KA8P1KFLCAC は、Cortex-M85（最大1 GHz）とCortex-M33（最大250 MHz）、内蔵MRAM 1 MB、SRAM 2 MBを備える。周波数はメーカー仕様。実機の動作周波数や推論の高速化率の実測値は掲載しない。
+- 同ページで、ボード側の外部SDRAM 64 MB、カメラ・表示用コネクタ、スピーカー出力付き音声コーデックを確認。実機の接続はR01の[セットアップ手順書](https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/setup-guide.md)とR09の写真を参照。音声出力は[元PR #201](https://github.com/grace2riku/mimamori-sense/pull/201)、コア別の実装はR14を参照。

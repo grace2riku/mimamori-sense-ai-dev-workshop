@@ -152,18 +152,23 @@ APIを使うと、プログラムからモデルを呼び出せます。
 
 <!-- _class: hardware-photo -->
 
-## 使用した評価ボード
+## 使用した評価ボード　Renesas EK-RA8P1
 
 ![EK-RA8P1、カメラ、LCD、スピーカーを組み合わせた実機](../assets/hardware.jpeg)
 
-**Renesas EK-RA8P1**
+**搭載マイコン RA8P1**（2025年7月発売・量産開始）
 
-- Cortex-M85 / Cortex-M33
-- AI処理用のNPU（推論を支援する回路）
-- カメラ、LCD、タッチ、音声を扱う構成
-- e2 studioとFSPを使って開発
+- 今回の搭載品は、プログラムを実行するCPUが2コア
+  - Cortex-M85（最大1 GHz）
+  - Cortex-M33（最大250 MHz）
+- 専用回路の **NPU（Ethos-U55）** がAI推論を高速化
 
-<!-- S08｜Q08・Issue #5。写真は元プロジェクトdoc/submission/images/hardware.jpegを無加工で使用（表示サイズのみ調整）。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md および同コミットの写真・setup-guide。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。撮影者・撮影日時は未確認。構成・公開可否はassets/README.md。ボード仕様の出典: https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1 。写真内の数値を性能の代表値とはしない。 -->
+**評価ボード EK-RA8P1** での接続
+
+- カメラとタッチ対応LCDをボードに接続
+- 音声コーデックを介してスピーカーから警報を鳴らす
+
+<!-- S08｜Q08・Issue #5。写真は元プロジェクトdoc/submission/images/hardware.jpegを無加工で使用（表示サイズのみ調整）。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/README.md および同コミットの写真・setup-guide。撮影時ファームウェアはREADME記載のc9922cf20d52afd16b2b3a1357d0d0a81f321994。撮影者・撮影日時は未確認。構成・公開可否はassets/README.md。Issue #28・調査メモR22。写真の基板と、そこに載るマイコンを指し分ける。搭載品はR7KA8P1KFLCAC。周波数はメーカー仕様上の最大値。人物検出で使うAI推論と、その結果から行う転倒判定は次のページで区別する。開発環境はe2 studioとFSP。2026-12-15確認。発売・量産開始とNPUの出典 https://www.renesas.com/ja/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration 。ボード仕様の出典: https://www.renesas.com/en/design-resources/boards-kits/ek-ra8p1 。写真内の数値を性能の代表値とはしない。 -->
 
 ---
 
