@@ -725,3 +725,36 @@ Available commands:
 ### 公式発表との照合
 
 [Anthropicのリリースノート](https://platform.claude.com/docs/en/release-notes/overview)に記載された提供開始日は、Claude Opus 4.5が2025-11-24、4.6が2026-02-05、4.7が04-16、4.8が05-28、Claude Fable 5が06-09、Claude Opus 5が07-24。いずれも署名の初出より前で、モデル名も一致した。公開日やツールの既定モデルから利用実績を補っていない。
+
+## R21：ClaudeとGPTの発表年表（S05a・S05b、[Issue #27](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/27)）
+
+2026-12-15確認。2025-12-01〜2026-12-14（両端を含む）の主な発表を抜粋。日付は各社の公式掲載日を使い、日本時間に換算しない。提供対象や機能は発表時点の各社の説明。個々のアカウントで使えた日や、講師の利用日は推定しない。
+
+Claude（claude.ai）とChatGPTは対話サービス、Claude CodeとCodexは開発用エージェント。GPT-5.2-Codexなどはモデル名で、APIはプログラムからモデルを呼び出す手段。S05aでは製品への搭載とAPI公開、S05bでは限定提供と一般提供の違いを取り上げる。一般提供でもプランなどの条件は残る。
+
+| 公式掲載日 | モデルと公式出典 | 発表時点の変化 |
+| --- | --- | --- |
+| 2025-12-11 | [GPT-5.2](https://openai.com/index/introducing-gpt-5-2/) | ChatGPTは有料プランから順次展開。APIは同日提供。 |
+| 2025-12-18 | [GPT-5.2-Codex](https://openai.com/index/introducing-gpt-5-2-codex/) | ChatGPT有料ユーザー向けにCodexで提供。APIは後日と予告。 |
+| 2026-02-05 | [Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6) | claude.aiとAPIで提供。Claude Codeで複数エージェントの協調作業も発表。 |
+| 2026-02-05 | [GPT-5.3-Codex](https://openai.com/index/introducing-gpt-5-3-codex/) | 長時間の開発作業に対応。Codexでの提供を発表。 |
+| 2026-02-17 | [Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6) | claude.aiのFree・Proで標準モデルに採用。 |
+| 2026-03-05 | [GPT-5.4](https://openai.com/index/introducing-gpt-5-4/) | ChatGPTではGPT-5.4 Thinking。CodexとAPIでも提供。 |
+| 2026-04-16 | [Claude Opus 4.7](https://www.anthropic.com/news/models) | コーディングや複数段階の作業を改善。 |
+| 2026-04-23 | [GPT-5.5](https://openai.com/index/introducing-gpt-5-5/) | ChatGPTとCodexで展開開始。4/24の追記でAPI提供を確認。 |
+| 2026-05-28 | [Claude Opus 4.8](https://www.anthropic.com/news/models) | 長時間の作業での一貫性を改善。 |
+| 2026-06-09 | [Claude Fable 5 と Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) | Fableは一般向け、Mythosは対象組織限定。両モデルとも6/12に提供停止、7/1に再開（同記事の更新欄）。 |
+| 2026-06-26 | [GPT-5.6 Sol](https://openai.com/index/previewing-gpt-5-6-sol/)（限定プレビュー） | 一部の利用者向けに先行公開。 |
+| 2026-07-09 | [GPT-5.6](https://openai.com/index/gpt-5-6/) | Sol、Terra、Lunaの一般提供。ChatGPTでのSolの展開は[リリースノート](https://help.openai.com/en/articles/9624314-model-release-notes)にも記載。 |
+| 2026-07-24 | [Claude Opus 5](https://www.anthropic.com/news/models) | 長時間動作するエージェント向けの改善。 |
+| 2026-09-03 | [GPT-6 Astra](https://openai.com/index/gpt-6-astra/) | 一部組織から順次展開。[System Card](https://deploymentsafety.openai.com/gpt-6-astra)で日付を照合。 |
+| 2026-09-22 | [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) | 非効率なコードの検出・修正を改善。[公式モデル一覧](https://www.anthropic.com/news/models)で日付を照合。 |
+| 2026-11-09 | [Claude Fable 5.2 と Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) | 出力を高速化し、追加の高速モードも提供。 |
+| 2026-11-17 | [GPT-6.2 Astra と Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) | 両モデルのAPI提供を[リリースノート](https://help.openai.com/en/articles/9624314-model-release-notes)で確認。 |
+| 2026-12-11 | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | ChatGPTとCodexで動画・音声の理解に対応。API提供も[リリースノート](https://help.openai.com/en/articles/9624314-model-release-notes)に掲載。 |
+
+### 開発記録と日付の扱い
+
+- R20の署名にある[Opus 4.5](https://www.anthropic.com/news/models)は年表開始前の2025-11-24に発表。4.6、4.7、4.8、5、Fable 5は期間内の発表。署名の初出と発表日は独立に扱い、Codexの使用モデルは引き続き不明とする。
+- [brief.md](brief.md)の開発・工数・費用の集計期間は2025-12-01〜2026-09-30のまま。11月と12月の発表は開発終了後の参考情報。
+- GPT-6.3 Astraは公式発表とModel Release Notesに基づき12/11を採用。申告の12/13が個別の利用可能日などを指すかは未確認。

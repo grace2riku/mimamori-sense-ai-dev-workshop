@@ -79,6 +79,51 @@ Claudeの共同著者署名を確認したのは2026年2月1日〜9月22日で�
 
 ---
 
+<!-- _class: model-history -->
+
+## Claude と GPT の主な発表（2025年12月〜2026年4月）
+
+ここからの年表は両社の公式発表です。講師の使用記録は前のページにまとめました。
+
+| 発表日 | モデル | 提供先や主な変化 |
+| --- | --- | --- |
+| 2025/12/11 | [GPT-5.2](https://openai.com/index/introducing-gpt-5-2/) | ChatGPTの有料プランから順次提供 |
+| 12/18 | [GPT-5.2-Codex](https://openai.com/index/introducing-gpt-5-2-codex/) | コーディングエージェントのCodexに搭載 |
+| 2026/2/5 | [Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6) | Claude Codeで複数のエージェントが協力可能に |
+| 2/5 | [GPT-5.3-Codex](https://openai.com/index/introducing-gpt-5-3-codex/) | Codexで長時間の開発作業に対応 |
+| 3/5 | [GPT-5.4](https://openai.com/index/introducing-gpt-5-4/) | ChatGPT、Codex、APIで提供開始 |
+| 4/23 | [GPT-5.5](https://openai.com/index/introducing-gpt-5-5/) | ChatGPTとCodexに搭載。**API公開は翌4/24** |
+
+Claude と ChatGPT は対話に、Claude Code と Codex は開発作業に使えます。
+APIを使うと、プログラムからモデルを呼び出せます。
+
+<!-- S05a｜R21。出典は各モデル名のリンク。GPT-5.5を例に、製品への搭載日とAPI公開日が違うことを説明する。 -->
+
+---
+
+<!-- _class: model-history -->
+
+## Claude と GPT の主な発表（2026年5月〜12月14日）
+
+同じモデルでも、限られた利用者が試せる日と一般提供の開始日は異なります。
+
+| 発表日 | モデル | 提供先や主な変化 |
+| --- | --- | --- |
+| 5/28 | [Claude Opus 4.8](https://www.anthropic.com/news/models) | 長時間の作業での一貫性を改善 |
+| 6/9 | [Claude Fable 5 と Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) | Fableは一般提供、Mythosは限定提供 |
+| 7/9 | [GPT-5.6 Sol](https://openai.com/index/gpt-5-6/) | **6/26の限定プレビューを経て一般提供** |
+| 7/24 | [Claude Opus 5](https://www.anthropic.com/news/models) | 長時間動くエージェントの処理能力を強化 |
+| 9/3 | [GPT-6 Astra](https://openai.com/index/gpt-6-astra/) | 一部の組織から順次提供 |
+| 9/22 | [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) | コードの処理効率を改善する能力を強化 |
+| 11/17 | [GPT-6.2 Astra と Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) | 両モデルをAPIで提供 |
+| 12/11 | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | ChatGPTとCodexで動画や音声の解析に対応 |
+
+**MimamoriSenseの開発と工数・費用の集計は9月30日まで**です。
+
+<!-- S05b｜R21。出典は各モデル名のリンク。公式発表と個人の利用開始日は別。11月以降の例は開発期間外。 -->
+
+---
+
 ## 応募したコンテスト
 
 **TRONプログラミングコンテスト2026**

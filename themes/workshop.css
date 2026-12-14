@@ -184,3 +184,9 @@ section.demo-stills td img {
   top: -258px;
 }
 section.demo-stills > p:last-of-type { font-size: 18px; color: #627286; }
+
+/* S05a, S05b */
+section.model-history { font-size: 25px; }
+section.model-history table { display: table; width: 100%; margin: 12px 0; font-size: 23px; }
+section.model-history th, section.model-history td { padding: 4px 12px; }
+section.model-history td:first-child { white-space: nowrap; }
