@@ -8,11 +8,11 @@ description: MimamoriSenseの個人開発事例 / 90分講座の作成中原稿
 footer: MimamoriSense / 講座資料・作成中
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead cover -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
-# AIコーディングエージェントを使用した<br>組込みソフトウェア開発
+## AIコーディングエージェントを使用した<br>組込みソフトウェア開発
 
 家庭用見守り端末「MimamoriSense」の個人開発事例
 
@@ -196,6 +196,8 @@ APIを使うと、プログラムからモデルを呼び出せます。
 <!-- _class: source-page -->
 <!-- _footer: "出典：MimamoriSense TRON2026 紹介資料 p2（参照版 2ed7366）" -->
 
+## 家庭内で異変に気づくための見守り
+
 ![家庭内で異変に気づくための見守り](../assets/issue-20/tron2026-p02.png)
 
 <!-- S09a｜Issue #20。指定PDF p2を全ページ画像として掲載。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/presentation/MimamoriSense-TRON2026.pdf#page=2 。PDF内の1920×1080画像を抽出し、縦横比を保って表示。内容の改変・切り抜きなし。画像内右下の番号は元PDFのページ番号。講座のページ番号は下端。 -->
@@ -204,6 +206,8 @@ APIを使うと、プログラムからモデルを呼び出せます。
 
 <!-- _class: source-page -->
 <!-- _footer: "出典：MimamoriSense TRON2026 紹介資料 p3（参照版 2ed7366）" -->
+
+## 画像から転倒判定までの処理
 
 ![画像から転倒判定までの処理](../assets/issue-20/tron2026-p03.png)
 
@@ -214,6 +218,8 @@ APIを使うと、プログラムからモデルを呼び出せます。
 <!-- _class: source-page -->
 <!-- _footer: "出典：MimamoriSense TRON2026 紹介資料 p4（参照版 2ed7366）" -->
 
+## 転倒判定の状態遷移
+
 ![転倒判定の状態遷移](../assets/issue-20/tron2026-p04.png)
 
 <!-- S09c｜Issue #20。指定PDF p4を全ページ画像として掲載。出典: https://github.com/grace2riku/mimamori-sense/blob/2ed736657c396a204c8e81cbb5e3ada080f51ac1/doc/submission/presentation/MimamoriSense-TRON2026.pdf#page=4 。PDF内の1920×1080画像を抽出し、縦横比を保って表示。内容の改変・切り抜きなし。画像内右下の番号は元PDFのページ番号。講座のページ番号は下端。 -->
@@ -222,6 +228,8 @@ APIを使うと、プログラムからモデルを呼び出せます。
 
 <!-- _class: source-page -->
 <!-- _footer: "出典：MimamoriSense TRON2026 紹介資料 p5（参照版 2ed7366）" -->
+
+## 実機画面で見る判定の変化
 
 ![実機画面で見る判定の変化](../assets/issue-20/tron2026-p05.png)
 

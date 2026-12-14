@@ -28,7 +28,7 @@ section.lead {
   justify-content: center;
 }
 
-section.lead h1 { font-size: 46px; }
+section.cover h2 { font-size: 46px; }
 
 /* 実機写真を添えるスライド。写真全体を表示し、他ページには適用しない。 */
 section.hardware-photo > p,
@@ -128,6 +128,14 @@ section.reference-sources > p:last-of-type { font-size: 20px; }
 
 /* 指定PDFのページ全体を保ち、講座の出典・ページ番号を下端に分離する。 */
 section.source-page { padding: 0; }
+/* PDFのしおり用の見出しは、元資料の画像に重ねずページ先頭に置く。 */
+section.source-page > h2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  clip-path: inset(100%);
+}
 section.source-page > p { margin: 0; }
 section.source-page > p > img {
   position: absolute;

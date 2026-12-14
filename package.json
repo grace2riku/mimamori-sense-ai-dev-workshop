@@ -10,7 +10,7 @@
     "prepare:output": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\"",
     "build": "npm run build:html && npm run build:pdf",
     "build:html": "npm run prepare:output && marp slides/workshop.md --output dist/workshop.html",
-    "build:pdf": "npm run prepare:output && marp slides/workshop.md --pdf --allow-local-files --pdf-outlines --output dist/workshop.pdf",
+    "build:pdf": "npm run prepare:output && marp slides/workshop.md --pdf --allow-local-files --pdf-outlines --pdf-outlines.pages=false --output dist/workshop.pdf",
     "watch": "npm run prepare:output && marp slides/workshop.md --watch --output dist/workshop.html"
   },
   "devDependencies": {
