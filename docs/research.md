@@ -699,3 +699,29 @@ Available commands:
 2026-12-13追補：[講座Issue #23](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/23)に記録された2026-12-12の講師判断を反映。本Issueの完了判定では、指定版ソースで確認したhelp表示の転記を、実機での実行結果の掲載と同等として受け入れた。採用理由、help全文21行、取得元と参照コミットの記録が揃ったためIssueは完了しており、実機helpログの追加取得は今回の配布条件に含めない。
 
 取得元は上記固定コミットのソースファイルであり、実機でログを取得・実行確認したという意味ではない。資料の「ソースからの転記」という表記は維持する。
+
+## R20：Claude CodeとCodexのモデル名（S05・[Issue #26](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/26)）
+
+2026-12-14確認。対象は `docs/brief.md`「開発期間と集計対象の定義」の2025-12-01〜2026-09-30（両端を含む）。MimamoriSenseの `2ed736657c396a204c8e81cbb5e3ada080f51ac1` からたどれる458コミットの author date を日本時間に換算し、本文の `Co-Authored-By` を名称別に集計した。
+
+### Claude Codeの共同著者署名
+
+| 署名の原文（メールアドレスを除く） | 最初の記録 | 最後の記録 |
+| --- | --- | --- |
+| Claude Opus 4.5 | [2026-02-01（ea29704）](https://github.com/grace2riku/mimamori-sense/commit/ea29704924a14346cb90f8bd95ae27572bde4682) | [2026-02-17（651c3ff）](https://github.com/grace2riku/mimamori-sense/commit/651c3ffb12842b2b8bb86b6dd435e2d76389d57e) |
+| Claude Opus 4.6 | [2026-02-11（fc5a83f）](https://github.com/grace2riku/mimamori-sense/commit/fc5a83f3f64a84246e36889f79640953b68b4c00) | [2026-03-14（d341513）](https://github.com/grace2riku/mimamori-sense/commit/d341513243657a5fce1816cfdee8177ba1693cf8) |
+| Claude Opus 4.6 (1M context) | [2026-03-18（1a18d94）](https://github.com/grace2riku/mimamori-sense/commit/1a18d9452792ec034838a5f1a25bf2d2cf7e566e) | [2026-04-19（f22bf7e）](https://github.com/grace2riku/mimamori-sense/commit/f22bf7e4d023e2784f1524156fbd7bc4a2988153) |
+| Claude Opus 4.7 (1M context) | [2026-05-31（0e06ffa）](https://github.com/grace2riku/mimamori-sense/commit/0e06ffa4fd38646f454c6656ef41dbb6595885ba) | [2026-05-31（93462a8）](https://github.com/grace2riku/mimamori-sense/commit/93462a8f2ea722584cb2e46bba843e69283a8285) |
+| Claude Opus 4.8 (1M context) | [2026-06-03（6308de2）](https://github.com/grace2riku/mimamori-sense/commit/6308de26dfceca59defd0b2373e27785738487ec) | [2026-06-12（4ee6c61）](https://github.com/grace2riku/mimamori-sense/commit/4ee6c615ee4f8ed2f33c421e33321b798577b868) |
+| Claude Fable 5 | [2026-06-12（349558f）](https://github.com/grace2riku/mimamori-sense/commit/349558fbdab780e19036e144afd3cac9371f7a26) | [2026-07-25（37917fd）](https://github.com/grace2riku/mimamori-sense/commit/37917fd6892a42a91b0b4e6c9130abcb0a3d0771) |
+| Claude Opus 5 (1M context) | [2026-07-26（bcf2e24）](https://github.com/grace2riku/mimamori-sense/commit/bcf2e245e044dce499ca81067435bf89d0b239f8) | [2026-09-22（58309a8）](https://github.com/grace2riku/mimamori-sense/commit/58309a8e007f221ed8702fdd349699198f6939ac) |
+
+最初のコミットは2026-02-01。2025年12月〜2026年1月は履歴がなく、2026-09-23〜09-30も該当署名がない。署名からは連続使用期間、切替日、各作業の実行モデルまでは分からない。S05では `(1M context)` を省略し、Opus 4.6の2表記をまとめた。
+
+### Codexの確認範囲
+
+[レビュー反映](https://github.com/grace2riku/mimamori-sense/commit/336179cda6bea140e235307eac0b85483d200cc1)、[エージェント定義](https://github.com/grace2riku/mimamori-sense/commit/1f4a08e6594039ca495043ec4db2c0ac6a3fb45d)、[PR #240のレビュー](https://github.com/grace2riku/mimamori-sense/pull/240#issuecomment-5852699230)にはモデル名がない。講師端末に残る通常・アーカイブのセッションとスレッド一覧も、作業ディレクトリまたはGitリポジトリがMimamoriSenseに一致するものに絞り、ターンの記録日時またはスレッド作成日（日本時間）とモデル欄を調べた。対象期間のモデル名は記録から特定できず。別端末や削除済みの記録は未確認。
+
+### 公式発表との照合
+
+[Anthropicのリリースノート](https://platform.claude.com/docs/en/release-notes/overview)に記載された提供開始日は、Claude Opus 4.5が2025-11-24、4.6が2026-02-05、4.7が04-16、4.8が05-28、Claude Fable 5が06-09、Claude Opus 5が07-24。いずれも署名の初出より前で、モデル名も一致した。公開日やツールの既定モデルから利用実績を補っていない。
