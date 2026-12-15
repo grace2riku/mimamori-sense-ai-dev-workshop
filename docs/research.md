@@ -720,6 +720,8 @@ Available commands:
 
 ### Codexの確認範囲
 
+S05には講師の申告（[Issue #32](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/32)）に基づき「GPT-6 Astra」と記載。MimamoriSenseでの具体的な使用時期は未確認。
+
 [レビュー反映](https://github.com/grace2riku/mimamori-sense/commit/336179cda6bea140e235307eac0b85483d200cc1)、[エージェント定義](https://github.com/grace2riku/mimamori-sense/commit/1f4a08e6594039ca495043ec4db2c0ac6a3fb45d)、[PR #240のレビュー](https://github.com/grace2riku/mimamori-sense/pull/240#issuecomment-5852699230)にはモデル名がない。講師端末に残る通常・アーカイブのセッションとスレッド一覧も、作業ディレクトリまたはGitリポジトリがMimamoriSenseに一致するものに絞り、ターンの記録日時またはスレッド作成日（日本時間）とモデル欄を調べた。対象期間のモデル名は記録から特定できず。別端末や削除済みの記録は未確認。
 
 ### 公式発表との照合
@@ -755,7 +757,7 @@ Claude（claude.ai）とChatGPTは対話サービス、Claude CodeとCodexは開
 
 ### 開発記録と日付の扱い
 
-- R20の署名にある[Opus 4.5](https://www.anthropic.com/news/models)は年表開始前の2025-11-24に発表。4.6、4.7、4.8、5、Fable 5は期間内の発表。署名の初出と発表日は独立に扱い、Codexの使用モデルは引き続き不明とする。
+- R20の署名にある[Opus 4.5](https://www.anthropic.com/news/models)は年表開始前の2025-11-24に発表。4.6、4.7、4.8、5、Fable 5は期間内の発表。署名の初出と発表日は独立に扱い、Codexの開発期間中の使用モデルは発表日から推定しない（R20）。
 - [brief.md](brief.md)の開発・工数・費用の集計期間は2025-12-01〜2026-09-30のまま。11月と12月の発表は開発終了後の参考情報。
 - GPT-6.3 Astraは公式発表とModel Release Notesに基づき12/11を採用。申告の12/13が個別の利用可能日などを指すかは未確認。
 
