@@ -665,24 +665,24 @@ MimamoriSenseでは、**AIによる人物検出**と**転倒を判定する処�
 
 <!-- _class: colab-example -->
 
-## Colabの操作を開発環境に寄せる
+## Colabの操作をブラウザからターミナルに切り替えた理由
 
-**2026年8月：VS Code → WSL2のCLI → ColabのGPU**
+当初はブラウザでColabを操作していました。モデルの学習スクリプトを修正するのに
+非常に時間がかかり、使いづらさを感じていました。
 
-| 操作 | 導入時の手順例（google-colab-cli 0.6.0） |
+そこで2026年8月に **google-colab-cli** を導入し、VS Codeのターミナル（WSL2）から
+Colabを操作できるようにしました。学習はColabのGPUで実行します。
+
+| 操作 | 導入時の操作例（google-colab-cli 0.6.0） |
 | --- | --- |
-| 学習を起動 | `colab exec` で `train_launch.py` を実行 |
+| テスト用スクリプトを起動 | `colab exec` で `train_launch.py` を実行 |
 | ログを追う | `colab exec` で `poll.py` を実行 |
 | 成果物を回収 | `colab download` で学習済み重みをPCへ保存 |
 
 - 初回認証とDriveのアクセス承認は、人がブラウザで行う
-- 学習はColab側で実行。**成果物を回収してからセッションを停止**
+- **成果物を回収してからセッションを停止する**
 
-導入時の疎通確認用の例。改修後の学習本体の通し実行は別途確認。
-
-出典：[元Issue #179](https://github.com/grace2riku/mimamori-sense/issues/179#issuecomment-5236011485) ／ [運用ガイド §4（e657904）](https://github.com/grace2riku/mimamori-sense/blob/e6579044cc82b18fa85e1e57ccb9bd943c40b577/doc/colab-cli-setup-guide/colab-cli-setup-guide.md)
-
-<!-- S27｜Issue #8、research.md R13。2026-08-09〜10の環境導入事例。2d92106は初版、レビュー後の採用参照版はPR #180のマージe657904。表は操作の要約で、引数・準備手順を省いた説明用表示。実行する場合は固定参照ガイド§3〜4の全手順を参照。train_launch.pyは本番学習ではなく疎通確認用。セッション作成、Drive承認、setup、準備セルとエラー確認、Drive保全確認を前提とし、回収はstopより先に行う。ログ追跡はpoll.pyであり、colab log（操作履歴）と区別。初回ADC認証とdrivemountの承認・Enter入力は人が担当する。最終コメントには環境構築まで実機で確認、学習本体は未検証とある。今回の資料作成でColabを起動・学習・認証したわけではない。次のS28はCLI導入前の6月の別事例。 -->
+<!-- S27｜Issue #8、#34、research.md R13。切り替えの理由は講師の経験。出典：[元Issue #179](https://github.com/grace2riku/mimamori-sense/issues/179#issuecomment-5236011485) ／ [運用ガイド §4（e657904）](https://github.com/grace2riku/mimamori-sense/blob/e6579044cc82b18fa85e1e57ccb9bd943c40b577/doc/colab-cli-setup-guide/colab-cli-setup-guide.md)。2026-08-09〜10の環境導入事例。2d92106は初版、レビュー後の採用参照版はPR #180のマージe657904。表は操作の要約で、引数・準備手順を省いた説明用表示。実行する場合は固定参照ガイド§3〜4の全手順を参照。train_launch.pyは本番学習ではなく疎通確認用。セッション作成、Drive承認、setup、準備セルとエラー確認、Drive保全確認を前提とし、回収はstopより先に行う。ログ追跡はpoll.pyであり、colab log（操作履歴）と区別。初回ADC認証とdrivemountの承認・Enter入力は人が担当する。最終コメントには環境構築まで実機で確認、学習本体は未検証とある。今回の資料作成でColabを起動・学習・認証したわけではない。次のS28はCLI導入前の6月の別事例。 -->
 
 ---
 

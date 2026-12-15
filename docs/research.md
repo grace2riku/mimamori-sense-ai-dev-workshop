@@ -424,6 +424,8 @@ RA8P1 MCU自体のHardware ManualはボードUMと別文書。検索ではR01UH1
 
 ### S27：CLIの操作例
 
+講師の経験（[Issue #34](https://github.com/grace2riku/mimamori-sense-ai-dev-workshop/issues/34)）。当初はブラウザでColabを操作していたが、学習スクリプトの修正に非常に時間がかかり、使いづらさを感じたため、ターミナルから操作できるgoogle-colab-cliに切り替えた。
+
 初版は `2d921061db7d9fb47a9a7a5f06fcdf992b02d4c6`。その後レビューで準備手順・保存先などが変更されているため、説明の採用参照版は[PR #180](https://github.com/grace2riku/mimamori-sense/pull/180)のマージコミット `e6579044cc82b18fa85e1e57ccb9bd943c40b577` とする。
 
 根拠：[運用ガイド §3〜4](https://github.com/grace2riku/mimamori-sense/blob/e6579044cc82b18fa85e1e57ccb9bd943c40b577/doc/colab-cli-setup-guide/colab-cli-setup-guide.md)。導入当時のgoogle-colab-cli 0.6.0の記録であり、現行版の操作保証ではない。
